@@ -5849,6 +5849,88 @@
                   </div>
               )}
 
+              {showGarageModal && (
+                  <div className="fixed inset-0 z-[120] bg-black/80 backdrop-blur-xl flex items-center justify-center p-3 md:p-5 animate-in" onClick={() => setShowGarageModal(false)}>
+                      <div className="mac-panel w-full max-w-[1280px] h-[92dvh] flex flex-col overflow-hidden relative" onClick={e => e.stopPropagation()}>
+                          <div className="px-5 py-3.5 border-b border-white/10 bg-white/[0.03] flex flex-wrap items-center justify-between gap-3 shrink-0">
+                              <div className="flex items-center gap-3">
+                                  <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#0A84FF] to-[#5E5CE6] flex items-center justify-center shadow-lg border border-white/20">
+                                      <Settings size={20} className="text-white"/>
+                                  </div>
+                                  <div>
+                                      <h2 className="text-base md:text-lg font-bold text-white tracking-tight leading-none">{t.actions.game2d}</h2>
+                                      <p className="text-[11px] text-gray-400 mt-1">Configuración mecánica y electrónica por coche</p>
+                                  </div>
+                              </div>
+                              <div className="flex items-center gap-2.5 flex-wrap">
+                                  <div className="flex items-center gap-1 bg-black/50 p-1 rounded-xl border border-white/10">
+                                      {[1,2,3,4,5,6,7,8].map(id => (
+                                          <button
+                                              key={id}
+                                              onClick={() => setSelectedCarId(id)}
+                                              className={`px-2.5 py-1 rounded-lg text-xs font-bold transition-all ${selectedCarId === id ? 'bg-[#0A84FF] text-white shadow-sm' : 'text-gray-400 hover:text-white hover:bg-white/10'}`}
+                                          >
+                                              C{id}
+                                          </button>
+                                      ))}
+                                  </div>
+                                  <div className="flex items-center gap-2 bg-black/50 border border-white/15 rounded-xl px-3 py-1.5">
+                                      <User size={14} className="text-[#0A84FF]"/>
+                                      <input
+                                          type="text"
+                                          value={carSetups[selectedCarId]?.name || ''}
+                                          onChange={(e) => handleUpdateConfig('name', e.target.value.toUpperCase())}
+                                          className="bg-transparent border-none text-white text-xs font-bold w-28 outline-none uppercase"
+                                          placeholder={`PILOTO ${selectedCarId}`}
+                                          maxLength="15"
+                                      />
+                                  </div>
+                                  <button
+                                      onClick={(e) => {
+                                          localStorage.setItem('slot_car_setups', JSON.stringify(carSetups));
+                                          const btn = e.currentTarget;
+                                          const orig = btn.innerHTML;
+                                          btn.innerHTML = '✓ GUARDADO';
+                                          setTimeout(() => { btn.innerHTML = orig; }, 1600);
+                                      }}
+                                      className="mac-btn-primary px-4 py-2 text-xs font-bold flex items-center gap-1.5 active:scale-95"
+                                  >
+                                      <Save size={14}/> {t.tools.save}
+                                  </button>
+                                  <button onClick={() => setShowGarageModal(false)} className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-gray-300 hover:text-white flex items-center justify-center transition"><X size={16}/></button>
+                              </div>
+                          </div>
+
+                          <div className="flex-1 p-4 md:p-5 bg-[#161618]/75 overflow-y-auto lg:overflow-hidden flex flex-col min-h-0">
+                              <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 flex-1 min-h-0">
+                                  <div className="grid grid-rows-2 gap-4 min-h-0">
+                                      <div className="mac-card overflow-hidden flex flex-col min-h-[240px] lg:min-h-0">
+                                          <MotorShowcase selectedCarId={selectedCarId} currentConfig={carSetups[selectedCarId]} onUpdate={handleUpdateConfig} t={t} />
+                                      </div>
+                                      <div className="mac-card overflow-hidden flex flex-col min-h-[240px] lg:min-h-0">
+                                          <TireShowcase selectedCarId={selectedCarId} currentConfig={carSetups[selectedCarId]} onUpdate={handleUpdateConfig} t={t} />
+                                      </div>
+                                  </div>
+                                  <div className="grid grid-cols-1 sm:grid-cols-2 grid-rows-2 gap-4 min-h-0">
+                                      <div className="mac-card overflow-hidden flex flex-col min-h-[220px] lg:min-h-0">
+                                          <GearShowcase selectedCarId={selectedCarId} currentConfig={carSetups[selectedCarId]} onUpdate={handleUpdateConfig} t={t} />
+                                      </div>
+                                      <div className="mac-card overflow-hidden flex flex-col min-h-[220px] lg:min-h-0">
+                                          <PinionShowcase selectedCarId={selectedCarId} currentConfig={carSetups[selectedCarId]} onUpdate={handleUpdateConfig} t={t} />
+                                      </div>
+                                      <div className="mac-card overflow-hidden flex flex-col min-h-[220px] lg:min-h-0">
+                                          <WeightShowcase selectedCarId={selectedCarId} currentConfig={carSetups[selectedCarId]} onUpdate={handleUpdateConfig} t={t} />
+                                      </div>
+                                      <div className="mac-card overflow-hidden flex flex-col min-h-[220px] lg:min-h-0">
+                                          <VoltageShowcase voltage={trackVoltage} setVoltage={setTrackVoltage} t={t} />
+                                      </div>
+                                  </div>
+                              </div>
+                          </div>
+                      </div>
+                  </div>
+              )}
+
               {showAutoCircuitsModal && (() => {
                   const brandSpec = getBrandAutoSpec(autoBrand);
                   const modelList = [
