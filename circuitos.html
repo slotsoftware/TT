@@ -5851,15 +5851,15 @@
 
               {showGarageModal && (
                   <div className="fixed inset-0 z-[120] bg-black/80 backdrop-blur-xl flex items-center justify-center p-3 md:p-5 animate-in" onClick={() => setShowGarageModal(false)}>
-                      <div className="mac-panel w-full max-w-[1280px] h-[92dvh] flex flex-col overflow-hidden relative" onClick={e => e.stopPropagation()}>
-                          <div className="px-5 py-3.5 border-b border-white/10 bg-white/[0.03] flex flex-wrap items-center justify-between gap-3 shrink-0">
+                      <div className="mac-panel w-[96vw] max-w-[1460px] h-[78dvh] max-h-[700px] flex flex-col overflow-hidden relative" onClick={e => e.stopPropagation()}>
+                          <div className="px-5 py-3 border-b border-white/10 bg-white/[0.03] flex flex-wrap items-center justify-between gap-3 shrink-0">
                               <div className="flex items-center gap-3">
-                                  <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#0A84FF] to-[#5E5CE6] flex items-center justify-center shadow-lg border border-white/20">
-                                      <Settings size={20} className="text-white"/>
+                                  <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#0A84FF] to-[#5E5CE6] flex items-center justify-center shadow-lg border border-white/20">
+                                      <Settings size={18} className="text-white"/>
                                   </div>
                                   <div>
                                       <h2 className="text-base md:text-lg font-bold text-white tracking-tight leading-none">{t.actions.game2d}</h2>
-                                      <p className="text-[11px] text-gray-400 mt-1">Configuración mecánica y electrónica por coche</p>
+                                      <p className="text-[11px] text-gray-400 mt-0.5">Configuración mecánica y electrónica por coche</p>
                                   </div>
                               </div>
                               <div className="flex items-center gap-2.5 flex-wrap">
@@ -5901,27 +5901,25 @@
                               </div>
                           </div>
 
-                          <div className="flex-1 p-4 md:p-5 bg-[#161618]/75 overflow-y-auto lg:overflow-hidden flex flex-col min-h-0">
-                              <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 flex-1 min-h-0">
-                                  <div className="grid grid-rows-2 gap-4 min-h-0">
-                                      <div className="mac-card overflow-hidden flex flex-col min-h-[240px] lg:min-h-0">
-                                          <MotorShowcase selectedCarId={selectedCarId} currentConfig={carSetups[selectedCarId]} onUpdate={handleUpdateConfig} t={t} />
-                                      </div>
-                                      <div className="mac-card overflow-hidden flex flex-col min-h-[240px] lg:min-h-0">
-                                          <TireShowcase selectedCarId={selectedCarId} currentConfig={carSetups[selectedCarId]} onUpdate={handleUpdateConfig} t={t} />
-                                      </div>
+                          <div className="flex-1 p-3.5 md:p-4 bg-[#161618]/75 overflow-y-auto lg:overflow-hidden flex flex-col min-h-0">
+                              <div className="grid grid-cols-1 lg:grid-cols-12 gap-3.5 flex-1 min-h-0">
+                                  <div className="lg:col-span-3 mac-card overflow-hidden flex flex-col min-h-[220px] lg:min-h-0">
+                                      <MotorShowcase selectedCarId={selectedCarId} currentConfig={carSetups[selectedCarId]} onUpdate={handleUpdateConfig} t={t} />
                                   </div>
-                                  <div className="grid grid-cols-1 sm:grid-cols-2 grid-rows-2 gap-4 min-h-0">
-                                      <div className="mac-card overflow-hidden flex flex-col min-h-[220px] lg:min-h-0">
+                                  <div className="lg:col-span-3 mac-card overflow-hidden flex flex-col min-h-[220px] lg:min-h-0">
+                                      <TireShowcase selectedCarId={selectedCarId} currentConfig={carSetups[selectedCarId]} onUpdate={handleUpdateConfig} t={t} />
+                                  </div>
+                                  <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 grid-rows-2 gap-3.5 min-h-0">
+                                      <div className="mac-card overflow-hidden flex flex-col min-h-[190px] lg:min-h-0">
                                           <GearShowcase selectedCarId={selectedCarId} currentConfig={carSetups[selectedCarId]} onUpdate={handleUpdateConfig} t={t} />
                                       </div>
-                                      <div className="mac-card overflow-hidden flex flex-col min-h-[220px] lg:min-h-0">
+                                      <div className="mac-card overflow-hidden flex flex-col min-h-[190px] lg:min-h-0">
                                           <PinionShowcase selectedCarId={selectedCarId} currentConfig={carSetups[selectedCarId]} onUpdate={handleUpdateConfig} t={t} />
                                       </div>
-                                      <div className="mac-card overflow-hidden flex flex-col min-h-[220px] lg:min-h-0">
+                                      <div className="mac-card overflow-hidden flex flex-col min-h-[190px] lg:min-h-0">
                                           <WeightShowcase selectedCarId={selectedCarId} currentConfig={carSetups[selectedCarId]} onUpdate={handleUpdateConfig} t={t} />
                                       </div>
-                                      <div className="mac-card overflow-hidden flex flex-col min-h-[220px] lg:min-h-0">
+                                      <div className="mac-card overflow-hidden flex flex-col min-h-[190px] lg:min-h-0">
                                           <VoltageShowcase voltage={trackVoltage} setVoltage={setTrackVoltage} t={t} />
                                       </div>
                                   </div>
