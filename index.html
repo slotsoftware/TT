@@ -120,9 +120,9 @@
         🔊 So: ON
       </button>
 
-      <!-- Veu Narradora en Català ON/OFF -->
+      <!-- Veu Narradora en Castellà ON/OFF -->
       <button id="btn-voice" class="px-3 py-1.5 rounded-xl text-xs font-mono-tech font-bold bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-400/40 transition">
-        🗣️ Veu Català: ON
+        🗣️ Veu Castellà: ON
       </button>
 
       <!-- Estat WiFi local -->
@@ -214,7 +214,7 @@
             </span>
             <span id="demo-voice-badge" class="hidden items-center gap-1.5 px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/40 text-[10px] font-mono-tech font-bold text-amber-300">
               <span class="inline-flex items-end gap-0.5 h-3"><span class="voice-bar"></span><span class="voice-bar"></span><span class="voice-bar"></span></span>
-              <span id="demo-voice-badge-text">Veu en català parlant...</span>
+              <span id="demo-voice-badge-text">Veu en castellà parlant...</span>
             </span>
           </div>
           <p id="demo-step-desc" class="text-xs sm:text-sm text-slate-100 leading-relaxed font-medium"></p>
@@ -520,13 +520,13 @@
       { id: 8, code: 'T8', name: 'Bucle Final',    laps: 3, baseLapMs: 3500, color: '#eab308' }
     ];
 
-    // Text de la narració en català del resum inicial de 4 passos
+    // Texto de la narración en castellano claro del resumen inicial de 4 pasos
     const EASY_SUMMARY_VOICE =
-      'Com funciona Krono Pro Race en quatre passos molt fàcils. ' +
-      'Primer: escrius els noms dels pilots una sola vegada a l’ordinador de la taula. ' +
-      'Segon: cada pista té un adhesiu cu erra que el comissari escaneja amb qualsevol mòbil, sense aplicacions ni internet. ' +
-      'Tercer: qui mana, compta les voltes i frena el cotxe de veritat és la caixa Krono de la pista; encara que s’apagui el mòbil, no es perd mai cap temps. ' +
-      'I quart: quan el cotxe arriba a meta, el comissari toca confirmar i la televisió del club ho suma tot sola a l’instant.';
+      'Cómo funciona Krono Pro Race en cuatro pasos muy fáciles. ' +
+      'Primero: escribes los nombres de los pilotos una sola vez en el ordenador de la mesa. Nunca se escribe ningún nombre en las pistas. ' +
+      'Segundo: cada pista tiene una pegatina con código cu erre que el comisario escanea con cualquier móvil, sin instalar aplicaciones y sin internet. ' +
+      'Tercero: quien manda, cuenta las vueltas y frena el coche de verdad es la caja Krono de la pista. Aunque se apague el móvil, nunca se pierde ningún tiempo. ' +
+      'Y cuarto: cuando el coche llega a meta, el comisario pulsa confirmar y la televisión del club suma todos los tramos ella sola al instante.';
 
     // Estat global complet de l'aplicació
     const App = {
@@ -565,96 +565,96 @@
     };
 
     // =====================================================================
-    // UTILITATS DE FORMAT, AVISOS I SO (TONE.JS)
+    // FUNCIONES AUXILIARES GLOBALES (TOAST, FORMATO, BÚSQUEDA Y SONIDO)
     // =====================================================================
-    let toastTimer = null;
+    let _toastTimer = null;
     function showToast(msg) {
       const el = document.getElementById('toast');
       if (!el) return;
       el.textContent = msg;
       el.classList.remove('opacity-0');
       el.classList.add('opacity-100');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
+      clearTimeout(_toastTimer);
+      _toastTimer = setTimeout(() => {
         el.classList.remove('opacity-100');
         el.classList.add('opacity-0');
-      }, 2800);
+      }, 2600);
     }
 
-    function formatMs(ms) {
-      if (ms == null || isNaN(ms)) return '—';
-      const totalSec = ms / 1000;
-      const mins = Math.floor(totalSec / 60);
-      const secs = totalSec % 60;
-      if (mins > 0) {
-        return `${mins}:${secs.toFixed(3).padStart(6, '0')}`;
-      }
-      return `${secs.toFixed(3)}s`;
+    function getStage(stageId) {
+      return STAGE_CATALOG.find(s => s.id === Number(stageId)) || STAGE_CATALOG[0];
+    }
+
+    function getDriver(driverId) {
+      return App.drivers.find(d => d.id === Number(driverId)) || null;
     }
 
     function escapeHtml(str) {
-      return String(str || '')
+      return String(str == null ? '' : str)
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
     }
 
-    function getStage(id) {
-      return STAGE_CATALOG.find(s => s.id === id) || STAGE_CATALOG[0];
+    function formatMs(ms) {
+      const safe = Math.max(0, Math.round(Number(ms) || 0));
+      const mins = Math.floor(safe / 60000);
+      const secs = Math.floor((safe % 60000) / 1000);
+      const millis = safe % 1000;
+      const sStr = String(secs).padStart(mins > 0 ? 2 : 1, '0');
+      const msStr = String(millis).padStart(3, '0');
+      return mins > 0 ? `${mins}:${sStr}.${msStr}` : `${sStr}.${msStr}s`;
     }
 
-    function getDriver(id) {
-      return App.drivers.find(d => d.id === id) || null;
-    }
-
-    // Sintetitzador Tone.js segur (sense fitxers externs)
-    let toneSynth = null;
-    function playTone(freq = 880, dur = '16n') {
-      if (!App.soundOn || typeof Tone === 'undefined') return;
+    let _toneSynth = null;
+    function playTone(freq, dur = '16n') {
+      if (!App.soundOn) return;
       try {
+        if (typeof Tone === 'undefined') return;
         if (Tone.context && Tone.context.state !== 'running') {
           Tone.start().catch(() => {});
         }
-        if (!toneSynth) {
-          toneSynth = new Tone.Synth({
+        if (!_toneSynth) {
+          _toneSynth = new Tone.Synth({
             oscillator: { type: 'triangle' },
             envelope: { attack: 0.005, decay: 0.08, sustain: 0.1, release: 0.08 }
           }).toDestination();
-          toneSynth.volume.value = -10;
+          _toneSynth.volume.value = -10;
         }
-        toneSynth.triggerAttackRelease(freq, dur);
+        _toneSynth.triggerAttackRelease(freq, dur);
       } catch (err) {
-        // Ignorem errors d'àudio abans de la primera interacció
+        // Seguro si el navegador bloquea el audio antes del primer clic
       }
     }
 
     // =====================================================================
-    // MOTOR DE VEU EN CATALÀ (WEB SPEECH API AMB SELECCIÓ INTEL·LIGENT CA)
+    // MOTOR DE VOZ EN CASTELLANO (WEB SPEECH API CON SELECCIÓN PRIORITARIA ES-ES)
     // =====================================================================
     const VoiceEngine = {
       speaking: false,
       lastText: '',
       _safetyTimer: null,
+      _startTimer: null,
       _resolveCurrent: null,
       _activeUtterance: null,
 
-      getCatalanVoice() {
+      getSpanishVoice() {
         if (typeof window === 'undefined' || !('speechSynthesis' in window)) return null;
         const voices = window.speechSynthesis.getVoices() || [];
         if (!voices.length) return null;
 
-        // 1. Prioritat màxima: veus en català (ca-ES / ca)
-        let match = voices.find(v => /^ca([-_]|$)/i.test(v.lang));
-        if (match) return match;
+        // 1. Prioridad máxima: voces naturales de España (es-ES)
+        const esEs = voices.filter(v => /^es[-_]ES$/i.test(v.lang));
+        if (esEs.length) {
+          const preferred = esEs.find(v => /google|natural|online|alvaro|helena|elena|m[oó]nica|jorge|luc[ií]a/i.test(v.name));
+          return preferred || esEs[0];
+        }
 
-        // 2. Veus amb "catala" o noms habituals de veu catalana
-        match = voices.find(v => /catal|montse|joana|jordi|herena/i.test(v.name));
-        if (match) return match;
-
-        // 3. Reserva amigable en espanyol si el sistema no té paquet de català instal·lat
-        match = voices.find(v => /^es([-_]|$)/i.test(v.lang));
-        return match || voices[0];
+        // 2. Cualquier otra voz en español (es-419, es-MX, es, etc.)
+        const anyEs = voices.find(v => /^es([-_]|$)/i.test(v.lang) || /espa[nñ]ol|spanish/i.test(v.name));
+        return anyEs || voices[0];
       },
 
       setBadge(active, label) {
@@ -673,15 +673,16 @@
 
       stop() {
         clearTimeout(this._safetyTimer);
+        clearTimeout(this._startTimer);
         this.speaking = false;
         this._activeUtterance = null;
         this.setBadge(false);
         try {
-          if ('speechSynthesis' in window) {
+          if ('speechSynthesis' in window && (window.speechSynthesis.speaking || window.speechSynthesis.pending)) {
             window.speechSynthesis.cancel();
           }
         } catch (err) {
-          // Segur en entorns sense síntesi de veu
+          // Seguro en entornos sin síntesis de voz
         }
         if (this._resolveCurrent) {
           const r = this._resolveCurrent;
@@ -691,6 +692,8 @@
       },
 
       speak(text) {
+        const wasBusy = typeof window !== 'undefined' && 'speechSynthesis' in window &&
+          (window.speechSynthesis.speaking || window.speechSynthesis.pending);
         this.stop();
         this.lastText = text || '';
         if (!App.voiceOn || !text) return Promise.resolve();
@@ -702,6 +705,7 @@
           this._resolveCurrent = resolve;
           const finish = () => {
             clearTimeout(this._safetyTimer);
+            clearTimeout(this._startTimer);
             this.speaking = false;
             this._activeUtterance = null;
             this.setBadge(false);
@@ -711,36 +715,45 @@
             }
           };
 
-          try {
-            const utter = new SpeechSynthesisUtterance(text);
-            const voice = this.getCatalanVoice();
-            if (voice) {
-              utter.voice = voice;
-              utter.lang = /^ca/i.test(voice.lang) ? voice.lang : 'ca-ES';
-            } else {
-              utter.lang = 'ca-ES';
-            }
-            utter.rate = 1.02;
-            utter.pitch = 1.0;
+          const launch = () => {
+            if (this._resolveCurrent !== resolve) return;
+            try {
+              const utter = new SpeechSynthesisUtterance(text);
+              const voice = this.getSpanishVoice();
+              if (voice) {
+                utter.voice = voice;
+                utter.lang = voice.lang || 'es-ES';
+              } else {
+                utter.lang = 'es-ES';
+              }
+              utter.rate = 0.98;
+              utter.pitch = 1.0;
 
-            utter.onstart = () => {
+              utter.onstart = () => {
+                this.speaking = true;
+                this.setBadge(true, 'Veu en castellà parlant...');
+              };
+              utter.onend = finish;
+              utter.onerror = finish;
+
+              this._activeUtterance = utter;
               this.speaking = true;
-              const isCa = voice && /^ca/i.test(voice.lang);
-              this.setBadge(true, isCa ? 'Veu en català parlant...' : 'Narrador parlant...');
-            };
-            utter.onend = finish;
-            utter.onerror = finish;
+              this.setBadge(true, 'Veu en castellà parlant...');
+              window.speechSynthesis.speak(utter);
 
-            this._activeUtterance = utter;
-            this.speaking = true;
-            this.setBadge(true, 'Veu en català parlant...');
-            window.speechSynthesis.speak(utter);
+              // Tiempo máximo de seguridad por si algún navegador no dispara onend
+              const estMs = Math.max(5000, Math.min(26000, text.length * 88));
+              this._safetyTimer = setTimeout(finish, estMs);
+            } catch (err) {
+              finish();
+            }
+          };
 
-            // Temps màxim de seguretat per si algun navegador bloqueja onend
-            const estMs = Math.max(4500, Math.min(24000, text.length * 85));
-            this._safetyTimer = setTimeout(finish, estMs);
-          } catch (err) {
-            finish();
+          // Pequeña pausa si acabamos de cancelar para que Chrome no corte el principio de la frase
+          if (wasBusy) {
+            this._startTimer = setTimeout(launch, 65);
+          } else {
+            launch();
           }
         });
       }
@@ -1852,7 +1865,7 @@
 
       const vBtn = document.getElementById('btn-voice');
       if (vBtn) {
-        vBtn.textContent = App.voiceOn ? '🗣️ Veu Català: ON' : '🔇 Veu: OFF';
+        vBtn.textContent = App.voiceOn ? '🗣️ Veu Castellà: ON' : '🔇 Veu: OFF';
         vBtn.className = App.voiceOn
           ? 'px-3 py-1.5 rounded-xl text-xs font-mono-tech font-bold bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-400/40 transition'
           : 'px-3 py-1.5 rounded-xl text-xs font-mono-tech font-bold bg-slate-800 text-slate-400 border border-slate-700 transition';
@@ -1889,14 +1902,14 @@
     }
 
     // =====================================================================
-    // DEMO GUIADA PAS A PAS (7 PASSOS AUTOMÀTICS AMB VEU EN CATALÀ)
+    // DEMO GUIADA PAS A PAS (7 PASSOS AUTOMÀTICS AMB VEU EN CASTELLÀ)
     // =====================================================================
     const DEMO_STEPS = [
       {
         short: '1. QR Tram',
         title: 'Escanegem l’adhesiu QR del Tram 4',
         desc: 'El comissari arriba a la pista 4 i apunta amb la càmera del seu mòbil a l’adhesiu QR enganxat a la tarima. No cal instal·lar cap aplicació ni tenir internet.',
-        voice: 'Pas u. El comissari arriba a la pista quatre i escaneja l’adhesiu cu erra enganxat a la tarima. S’obre el navegador del mòbil al segon, sense aplicacions ni internet.',
+        voice: 'Paso uno. El comisario llega a la pista cuatro y escanea con su móvil la pegatina del código cu erre pegada en la tarima. Se abre directamente en el navegador, sin instalar ninguna aplicación y sin internet.',
         actionLabel: '📷 Escanejant QR del Tram 4...',
         spotlight: 'phone-shell',
         run: (token) => {
@@ -1924,7 +1937,7 @@
         short: '2. PIN 4580',
         title: 'Posem el PIN de Comissari (4580)',
         desc: 'Només els comissaris tenen aquest PIN de 4 xifres. Així, si qualsevol espectador escaneja el QR, només pot mirar però no pot parar ni tocar la pista.',
-        voice: 'Pas dos. Posem el pin secret de comissari: quatre, cinc, vuit, zero. Així ningú pot tocar o aturar la pista per error. Es posa només una vegada al començar el dia.',
+        voice: 'Paso dos. Introducimos el pin secreto de comisario: cuatro, cinco, ocho, cero. Así nadie puede tocar ni parar la pista por error. Solo se escribe una vez al empezar el día.',
         actionLabel: '🔐 Teclejant PIN 4-5-8-0...',
         spotlight: 'phone-shell',
         run: async (token) => {
@@ -1949,7 +1962,7 @@
         short: '3. Pilot',
         title: 'Triem el pilot #01 Albert amb un sol toc',
         desc: 'Els noms ja s’han escrit una sola vegada al PC de la taula. Aquí el mòbil només ensenya els pilots que falten per fer el Tram 4: toquem Albert i llest!',
-        voice: 'Pas tres. El mòbil només ensenya els pilots que falten per passar aquest tram. No s’escriu mai cap nom: toquem dorsal u, Albert, i ja el tenim a punt al carril u.',
+        voice: 'Paso tres. El móvil solo enseña los pilotos que todavía faltan por correr este tramo. No hay que escribir ningún nombre: tocamos el dorsal uno, Albert, y ya queda listo en el carril uno.',
         actionLabel: '👆 Tocant #01 Albert...',
         spotlight: 'phone-shell',
         run: async (token) => {
@@ -1968,7 +1981,7 @@
         short: '4. Sortida',
         title: 'Donem Sortida: Semàfor 3-2-1 i Relés ON',
         desc: 'El comissari prem el botó verd de Sortida. Sona el semàfor 3, 2, 1 i la Caixa Física Krono de la pista tanca el relé per donar corrent al cotxe d’Albert.',
-        voice: 'Pas quatre. Premem donar sortida. Sona el semàfor tres, dos, u, i la caixa Krono de la pista dona corrent al cotxe d’Albert automàticament.',
+        voice: 'Paso cuatro. Pulsamos el botón verde de dar salida. Suena el semáforo tres, dos, uno, y la caja Krono de la pista cierra el relé para dar corriente al coche de Albert automáticamente.',
         actionLabel: '🚦 Semàfor 3-2-1 · Corrent ON',
         spotlight: 'esp-box-card',
         run: async (token) => {
@@ -1981,7 +1994,7 @@
         short: '5. STOP',
         title: 'Provem el botó gegant STOP (Freno NC)',
         desc: 'Si un cotxe surt de pista, el comissari toca STOP al mòbil (o el botó vermell de la tarima). La caixa talla el gas, frena el cotxe en sec i congela el crono fins que reanudem.',
-        voice: 'Pas cinc. Si el cotxe se surt, el comissari prem el botó vermell gegant estop. La caixa talla el corrent i frena el cotxe en sec. Quan ja és a lloc, reanudem la cursa.',
+        voice: 'Paso cinco. Si un coche se sale de pista, el comisario toca el botón rojo gigante de stop. La caja corta la corriente, frena el coche en seco y congela el cronómetro. Cuando vuelve a pista, reanudamos la carrera.',
         actionLabel: '■ STOP activat → ▶ Reanudant...',
         spotlight: 'phone-shell',
         run: async (token) => {
@@ -2004,7 +2017,7 @@
         short: '6. Meta',
         title: 'Pas pel Pont DS i frenada automàtica a Meta',
         desc: 'La Caixa Krono compta cada volta quan el cotxe passa pel pont DS. En completar la volta 3, la caixa frena el cotxe sola sense que el comissari hagi de fer res.',
-        voice: 'Pas sis. El cotxe passa pel pont de essa i completa les tres voltes. En creuar la meta, la caixa Krono talla el corrent i frena el cotxe tota sola al mil·lisegon exacte.',
+        voice: 'Paso seis. El coche pasa por el puente de ese y completa las tres vueltas. Al cruzar la meta, la caja Krono corta el gas y frena el coche ella sola al milisegundo exacto.',
         actionLabel: '🏁 Completant voltes fins a Meta...',
         spotlight: 'esp-box-card',
         run: async (token) => {
@@ -2028,7 +2041,7 @@
         short: '7. TV Club',
         title: 'Confirmem i la TV suma la Classificació General',
         desc: 'El comissari prem el botó verd Confirmar. Al mateix segon, la TV gran del club suma el Tram 4 als anteriors, recalcula el líder i il·lumina la fila d’Albert en verd!',
-        voice: 'I pas set. El comissari toca confirmar al mòbil. A l’instant, la televisió del club suma el temps d’Albert a tots els altres trams i actualitza la classificació general tota sola. Així de fàcil!',
+        voice: 'Y paso siete. El comisario pulsa confirmar en el móvil. Al mismo segundo, la televisión del club suma el tiempo de Albert a todos los demás tramos y actualiza la clasificación general ella sola. Así de fácil.',
         actionLabel: '🏆 Pujant temps a la TV del Club!',
         spotlight: 'tv-standings-card',
         run: async (token) => {
@@ -2207,7 +2220,7 @@
 
         // Precarreguem la llista de veus del navegador (necessari a Chrome/Safari)
         if ('speechSynthesis' in window && window.speechSynthesis.onvoiceschanged !== undefined) {
-          window.speechSynthesis.onvoiceschanged = () => VoiceEngine.getCatalanVoice();
+          window.speechSynthesis.onvoiceschanged = () => VoiceEngine.getSpanishVoice();
         }
 
         // Botó estrella ▶ Demo + controls del panell Demo
@@ -2248,7 +2261,7 @@
           btnSpeakEasy.addEventListener('click', () => {
             App.voiceOn = true;
             updateUiButtons();
-            showToast('🗣️ Escoltant explicació en català...');
+            showToast('🗣️ Escoltant explicació en castellà...');
             VoiceEngine.speak(EASY_SUMMARY_VOICE);
           });
         }
@@ -2283,7 +2296,7 @@
             App.voiceOn = !App.voiceOn;
             if (!App.voiceOn) VoiceEngine.stop();
             renderAll();
-            showToast(App.voiceOn ? '🗣️ Veu narradora en català activada' : '🔇 Veu narradora silenciada');
+            showToast(App.voiceOn ? '🗣️ Veu narradora en castellà activada' : '🔇 Veu narradora silenciada');
           });
         }
 
