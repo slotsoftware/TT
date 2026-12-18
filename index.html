@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="ca">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -58,6 +58,20 @@
       animation: demoGlow 1.2s ease-in-out infinite;
       border-radius: 1.5rem;
     }
+    @keyframes voicePulse {
+      0%, 100% { transform: scaleY(0.45); opacity: 0.7; }
+      50% { transform: scaleY(1); opacity: 1; }
+    }
+    .voice-bar {
+      display: inline-block;
+      width: 3px;
+      height: 12px;
+      border-radius: 999px;
+      background: #fbbf24;
+      animation: voicePulse 0.65s ease-in-out infinite;
+    }
+    .voice-bar:nth-child(2) { animation-delay: 0.15s; }
+    .voice-bar:nth-child(3) { animation-delay: 0.3s; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col bg-slate-950 text-slate-100">
@@ -106,6 +120,11 @@
         🔊 So: ON
       </button>
 
+      <!-- Veu Narradora en Català ON/OFF -->
+      <button id="btn-voice" class="px-3 py-1.5 rounded-xl text-xs font-mono-tech font-bold bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-400/40 transition">
+        🗣️ Veu Català: ON
+      </button>
+
       <!-- Estat WiFi local -->
       <div class="hidden xl:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-950 border border-slate-800 text-[11px] font-mono-tech text-sky-300">
         <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
@@ -123,48 +142,57 @@
         <div class="text-xs sm:text-sm font-black text-amber-400">
           💡 Explicació súper fàcil (sense paraules rares): com funciona tot això en 4 passos
         </div>
-        <button id="btn-close-easy" class="text-[11px] font-bold text-slate-400 hover:text-white px-2 py-0.5 rounded-lg bg-slate-800">
-          Amagar ✕
-        </button>
+        <div class="flex items-center gap-1.5">
+          <button id="btn-speak-easy" class="text-[11px] font-extrabold text-amber-300 hover:text-slate-950 hover:bg-amber-400 px-2.5 py-1 rounded-lg bg-amber-500/15 border border-amber-400/40 transition">
+            🔊 Escoltar explicació
+          </button>
+          <button id="btn-close-easy" class="text-[11px] font-bold text-slate-400 hover:text-white px-2 py-1 rounded-lg bg-slate-800">
+            Amagar ✕
+          </button>
+        </div>
       </div>
+
+      <!-- 4 targetes súper simples sense paraules tècniques -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs">
-        <div class="rounded-xl bg-slate-950 border border-slate-800 p-3">
-          <div class="font-black text-sky-400 mb-1">1. Els noms, NOMÉS un cop</div>
-          <p class="text-slate-300 leading-snug">Abans de començar, escrius els noms dels pilots <strong>una sola vegada</strong> al PC de la taula. Mai més s'ha de teclejar cap nom a les pistes.</p>
+        <div class="rounded-xl bg-slate-950/90 border border-slate-800 p-3">
+          <div class="font-mono-tech font-black text-sky-400 text-[11px] mb-1">1. ELS NOMS NOMÉS UN COP</div>
+          <p class="text-slate-300 leading-snug">Escrius els pilots <strong>una sola vegada</strong> al PC de la taula. Mai s'escriu cap nom a les pistes.</p>
         </div>
-        <div class="rounded-xl bg-slate-950 border border-slate-800 p-3">
-          <div class="font-black text-amber-400 mb-1">2. Un adhesiu QR a cada pista</div>
-          <p class="text-slate-300 leading-snug">Cada pista té un QR enganxat. El comissari l'escaneja amb qualsevol mòbil (sense baixar cap App) i s'obre aquella pista.</p>
+        <div class="rounded-xl bg-slate-950/90 border border-slate-800 p-3">
+          <div class="font-mono-tech font-black text-amber-400 text-[11px] mb-1">2. UN ADHESIU QR A CADA PISTA</div>
+          <p class="text-slate-300 leading-snug">Cada pista té el seu QR enganxat. El comissari l'escaneja amb el mòbil (<strong>sense App ni Internet</strong>).</p>
         </div>
-        <div class="rounded-xl bg-slate-950 border border-slate-800 p-3">
-          <div class="font-black text-rose-400 mb-1">3. La caixa mana de veritat</div>
-          <p class="text-slate-300 leading-snug">El mòbil és només el comandament. Qui compta les voltes i frena el cotxe en sec és la <strong>Caixa Krono</strong> de la pista. Si s'apaga el mòbil, no passa res!</p>
+        <div class="rounded-xl bg-slate-950/90 border border-slate-800 p-3">
+          <div class="font-mono-tech font-black text-emerald-400 text-[11px] mb-1">3. LA CAIXA MANA DE VERITAT</div>
+          <p class="text-slate-300 leading-snug">El mòbil només és una pantalla. Qui compta voltes i frena el cotxe és la <strong>Caixa Krono</strong> (no perd mai el temps).</p>
         </div>
-        <div class="rounded-xl bg-slate-950 border border-slate-800 p-3">
-          <div class="font-black text-emerald-400 mb-1">4. La TV ho suma tot sola</div>
-          <p class="text-slate-300 leading-snug">Quan el cotxe arriba a meta, el comissari prem el botó verd i el temps viatja sol a la TV gran sumant tots els trams a l'instant.</p>
+        <div class="rounded-xl bg-slate-950/90 border border-slate-800 p-3">
+          <div class="font-mono-tech font-black text-rose-400 text-[11px] mb-1">4. LA TV HO SUMA TOT SOLA</div>
+          <p class="text-slate-300 leading-snug">Quan el comissari toca <strong>Confirmar</strong>, la TV gran del club suma tots els trams a l'instant.</p>
         </div>
       </div>
     </div>
   </section>
 
   <!-- =================================================================== -->
-  <!-- PANELL EN DIRECTE DE LA DEMO PAS A PAS (S'OBRE EN PRÉMER "▶ Demo")  -->
+  <!-- PANELL INTERACTIU DE LA DEMO PAS A PAS (S'OBRE EN PRÉMER "▶ Demo")  -->
   <!-- =================================================================== -->
-  <section id="demo-panel" class="hidden bg-gradient-to-r from-amber-950/90 via-slate-900 to-slate-900 border-b-2 border-amber-400/70 px-3 sm:px-5 py-3.5 shadow-2xl">
-    <div class="max-w-[1600px] mx-auto flex flex-col gap-3">
-      <!-- Capçalera del pas actual + controls -->
+  <section id="demo-panel" class="hidden bg-gradient-to-r from-amber-950/80 via-slate-900 to-slate-900 border-b-2 border-amber-500/60 px-3 sm:px-5 py-3">
+    <div class="max-w-[1600px] mx-auto flex flex-col gap-2.5">
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <div class="flex items-center gap-2.5">
+        <div class="flex flex-wrap items-center gap-2">
           <span id="demo-step-badge" class="px-2.5 py-1 rounded-lg bg-amber-500 text-slate-950 font-mono-tech font-black text-xs">
             PAS 1 DE 7
           </span>
           <h2 id="demo-step-title" class="text-sm sm:text-base font-black text-white">
-            Escanegem el QR del Tram 4
+            Escanegem l'adhesiu QR del Tram 4
           </h2>
         </div>
 
         <div class="flex flex-wrap items-center gap-1.5">
+          <button id="btn-demo-repeat-voice" class="px-3 py-1.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-400/40 text-xs font-extrabold transition">
+            🔊 Repetir veu
+          </button>
           <button id="btn-demo-pause" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-extrabold border border-slate-700 transition">
             ⏸ Pausar
           </button>
@@ -180,8 +208,14 @@
       <!-- Explicació molt clara del que està fent la demo ARA MATEIX -->
       <div class="rounded-2xl bg-slate-950/90 border border-amber-400/40 p-3 sm:p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div class="space-y-1">
-          <div class="text-[11px] font-mono-tech font-black text-amber-400 uppercase">
-            Què està fent la Demo ara mateix:
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-[11px] font-mono-tech font-black text-amber-400 uppercase">
+              Què està fent la Demo ara mateix:
+            </span>
+            <span id="demo-voice-badge" class="hidden items-center gap-1.5 px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/40 text-[10px] font-mono-tech font-bold text-amber-300">
+              <span class="inline-flex items-end gap-0.5 h-3"><span class="voice-bar"></span><span class="voice-bar"></span><span class="voice-bar"></span></span>
+              <span id="demo-voice-badge-text">Veu en català parlant...</span>
+            </span>
           </div>
           <p id="demo-step-desc" class="text-xs sm:text-sm text-slate-100 leading-relaxed font-medium"></p>
         </div>
@@ -476,393 +510,63 @@
 
     // Catàleg de fins a 8 pistes de rally
     const STAGE_CATALOG = [
-      { id: 1, code: 'T1', name: 'Asfalt Ràpid',   laps: 3, baseLapMs: 4200, color: '#38bdf8' },
-      { id: 2, code: 'T2', name: 'Neu / Gel',      laps: 3, baseLapMs: 4800, color: '#a78bfa' },
-      { id: 3, code: 'T3', name: 'Terra Mixt',     laps: 3, baseLapMs: 4500, color: '#f59e0b' },
-      { id: 4, code: 'T4', name: 'Forquilles Pro', laps: 3, baseLapMs: 4100, color: '#10b981' },
-      { id: 5, code: 'T5', name: 'Tram Nocturn',   laps: 3, baseLapMs: 4600, color: '#ec4899' },
-      { id: 6, code: 'T6', name: 'Super Especial', laps: 3, baseLapMs: 3900, color: '#f97316' },
-      { id: 7, code: 'T7', name: 'Pujada Port',    laps: 3, baseLapMs: 4700, color: '#14b8a6' },
-      { id: 8, code: 'T8', name: 'Bucle Final',    laps: 3, baseLapMs: 4100, color: '#eab308' }
+      { id: 1, code: 'T1', name: 'Asfalt Ràpid',   laps: 3, baseLapMs: 3600, color: '#38bdf8' },
+      { id: 2, code: 'T2', name: 'Neu / Gel',      laps: 3, baseLapMs: 4100, color: '#a78bfa' },
+      { id: 3, code: 'T3', name: 'Terra Mixt',     laps: 3, baseLapMs: 3900, color: '#f59e0b' },
+      { id: 4, code: 'T4', name: 'Forquilles Pro', laps: 3, baseLapMs: 3400, color: '#10b981' },
+      { id: 5, code: 'T5', name: 'Tram Nocturn',   laps: 3, baseLapMs: 4000, color: '#ec4899' },
+      { id: 6, code: 'T6', name: 'Super Especial', laps: 3, baseLapMs: 3300, color: '#f97316' },
+      { id: 7, code: 'T7', name: 'Pujada Port',    laps: 3, baseLapMs: 4200, color: '#14b8a6' },
+      { id: 8, code: 'T8', name: 'Bucle Final',    laps: 3, baseLapMs: 3500, color: '#eab308' }
     ];
 
-    // Estat complet de l'aplicació
+    // Text de la narració en català del resum inicial de 4 passos
+    const EASY_SUMMARY_VOICE =
+      'Com funciona Krono Pro Race en quatre passos molt fàcils. ' +
+      'Primer: escrius els noms dels pilots una sola vegada a l’ordinador de la taula. ' +
+      'Segon: cada pista té un adhesiu cu erra que el comissari escaneja amb qualsevol mòbil, sense aplicacions ni internet. ' +
+      'Tercer: qui mana, compta les voltes i frena el cotxe de veritat és la caixa Krono de la pista; encara que s’apagui el mòbil, no es perd mai cap temps. ' +
+      'I quart: quan el cotxe arriba a meta, el comissari toca confirmar i la televisió del club ho suma tot sola a l’instant.';
+
+    // Estat global complet de l'aplicació
     const App = {
       numStages: 6,
       soundOn: true,
+      voiceOn: true,
       clubTab: 'tv',          // 'tv' | 'qrs' | 'pc'
-      mobileTab: 'phone',     // 'phone' | 'club'
       catFilter: 'ALL',
       lastUpdatedDriverId: null,
-
-      // Estado del móvil del comisario
-      phone: {
-        mode: 'stage',        // 'stage' | 'live' (QR público solo lectura)
-        stageId: 4,           // Arrancamos en el Tramo 4 (como en el documento)
-        unlocked: false,      // Requiere PIN 4580 para controlar
-        pinBuffer: '',
-        pinError: false,
-        search: '',
-        twoLaneMode: false,   // false = 1 coche (C1) | true = 2 coches a la vez (C1 y C2)
-        selectedC1: null,     // driverId asignado a Carril 1
-        selectedC2: null,     // driverId asignado a Carril 2
-        lockedSim: false,     // Simulación de móvil apagado/bloqueado
-        qrOpen: false
-      },
-
-      // Lista de pilotos inscritos (solo se introducen 1 vez en el PC)
       drivers: [
         { id: 1, dorsal: '01', name: 'Albert', cat: 'WRC' },
         { id: 2, dorsal: '02', name: 'Marc',   cat: 'Grupo N' },
         { id: 3, dorsal: '03', name: 'Laura',  cat: 'WRC' },
         { id: 4, dorsal: '04', name: 'David',  cat: 'Clásicos' },
-        { id: 5, dorsal: '05', name: 'Oriol',  cat: 'WRC' },
-        { id: 6, dorsal: '06', name: 'Marta',  cat: 'Grupo N' },
-        { id: 7, dorsal: '07', name: 'Jordi',  cat: 'Clásicos' },
-        { id: 8, dorsal: '08', name: 'Pol',    cat: 'Grupo N' }
+        { id: 5, dorsal: '05', name: 'Pol',    cat: 'WRC' },
+        { id: 6, dorsal: '06', name: 'Jordi',  cat: 'Grupo N' },
+        { id: 7, dorsal: '07', name: 'Marta',  cat: 'Clásicos' },
+        { id: 8, dorsal: '08', name: 'Nil',    cat: 'Grupo N' }
       ],
-
-      // Resultados confirmados: results[stageId][driverId] = { rawMs, penSec, totalMs }
+      // results[driverId][stageId] = { timeMs, penaltySec, totalMs }
       results: {},
-
-      // Estado en tiempo real de la Caja Krono ESP32 de cada tramo
-      // { status: 'idle'|'countdown'|'running'|'stopped'|'finished', countdownVal, startTs, elapsedMs, lanes: {1:{...}, 2:{...}} }
-      boxes: {}
+      // boxes[stageId] = estat de la Caixa Física Krono de cada tram
+      boxes: {},
+      phone: {
+        mode: 'stage',        // 'stage' | 'live'
+        stageId: 4,
+        unlocked: false,
+        pinBuffer: '',
+        pinError: false,
+        twoLaneMode: false,
+        selectedC1: null,
+        selectedC2: null,
+        search: '',
+        qrOpen: false
+      }
     };
 
     // =====================================================================
-    // MOTOR DE DEMO GUIADA PAS A PAS (EXPLICADA SÚPER FÀCIL EN CATALÀ)
+    // UTILITATS DE FORMAT, AVISOS I SO (TONE.JS)
     // =====================================================================
-    const DEMO_STEPS = [
-      {
-        num: 1,
-        short: '1. QR Pista',
-        title: 'Escanegem l\'adhesiu QR del Tram 4',
-        desc: 'El comissari arriba a la pista 4 i apunta amb la càmera del seu mòbil a l\'adhesiu QR enganxat a la taula. S\'obre el web del Tram 4 al moment: no cal baixar cap App ni tenir Internet!',
-        actionTxt: '📷 Obrint QR del Tram 4...',
-        spotlight: 'phone-shell',
-        durationMs: 4600
-      },
-      {
-        num: 2,
-        short: '2. PIN 4580',
-        title: 'Posem el PIN de seguretat (4580)',
-        desc: 'Perquè cap espectador pugui parar la cursa fent broma, el mòbil demana un codi de 4 números que només saben els comissaris. Només es posa UNA vegada en tot el dia!',
-        actionTxt: '🔑 Teclejant PIN: 4-5-8-0...',
-        spotlight: 'phone-shell',
-        durationMs: 4600
-      },
-      {
-        num: 3,
-        short: '3. Triar Pilot',
-        title: 'Triem el pilot amb 1 dit (#01 Albert)',
-        desc: 'Els noms ja es van escriure un sol cop al PC. Al mòbil només surten els pilots que FALTEN per passar aquest tram (els que ja han corregut desapareixen sols). Un toc sobre l\'Albert i llest!',
-        actionTxt: '👆 Tocant #01 Albert...',
-        spotlight: 'phone-shell',
-        durationMs: 4800
-      },
-      {
-        num: 4,
-        short: '4. Sortida',
-        title: 'Donem la sortida (Semàfor 3-2-1-JA!)',
-        desc: 'El comissari prem el botó verd. El mòbil avisa la Caixa Krono de la pista pel WiFi local, sona el semàfor (3, 2, 1...) i la caixa activa els relés donant gas al carril!',
-        actionTxt: '🚦 Semàfor 3-2-1 i gas actiu!',
-        spotlight: 'esp-box-card',
-        durationMs: 6500
-      },
-      {
-        num: 5,
-        short: '5. Prova STOP',
-        title: 'Emergència! Provem el botó gegant STOP',
-        desc: 'Imagina que el cotxe surt de la pista o hi ha un xoc. El comissari toca el botó vermell gegant: la Caixa Krono talla el corrent i frena el cotxe en sec a l\'instant!',
-        actionTxt: '■ STOP activat · Cotxe frenat!',
-        spotlight: 'phone-shell',
-        durationMs: 4800
-      },
-      {
-        num: 6,
-        short: '6. Meta Sola',
-        title: 'Reanudem i la Caixa frena sola a Meta',
-        desc: 'Tornem a donar gas! El cotxe passa pel Pont DS fins a fer les 3 voltes. Quan creua meta, la Caixa Krono frena el cotxe ella sola i guarda el temps exacte al mil·lisegon.',
-        actionTxt: '🏁 Completant voltes fins a Meta...',
-        spotlight: 'esp-box-card',
-        durationMs: 6800
-      },
-      {
-        num: 7,
-        short: '7. Pujada TV',
-        title: 'Confirmem i s\'actualitza la TV a l\'instant!',
-        desc: 'El comissari prem el botó verd «Confirmar». En menys d\'un segon, el temps de l\'Albert puja al PC, se suma als altres trams i la Classificació General de la TV brilla en verd! 🎉',
-        actionTxt: '🏆 Temps pujat a la TV!',
-        spotlight: 'tv-standings-card',
-        durationMs: 7500
-      }
-    ];
-
-    const Demo = {
-      active: false,
-      paused: false,
-      stepIndex: -1,
-      stepTimer: null,
-      subTimers: []
-    };
-
-    function clearDemoTimers() {
-      if (Demo.stepTimer) {
-        clearTimeout(Demo.stepTimer);
-        Demo.stepTimer = null;
-      }
-      Demo.subTimers.forEach(t => clearTimeout(t));
-      Demo.subTimers = [];
-    }
-
-    function setSpotlight(elId) {
-      ['phone-shell', 'esp-box-card', 'tv-standings-card'].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.classList.toggle('demo-spotlight', id === elId);
-      });
-    }
-
-    function renderDemoPanel() {
-      const panel = document.getElementById('demo-panel');
-      const btnLabel = document.getElementById('btn-start-demo-label');
-      const badge = document.getElementById('demo-step-badge');
-      const title = document.getElementById('demo-step-title');
-      const desc = document.getElementById('demo-step-desc');
-      const act = document.getElementById('demo-live-action');
-      const pauseBtn = document.getElementById('btn-demo-pause');
-      const nextBtn = document.getElementById('btn-demo-next');
-      const strip = document.getElementById('demo-steps-strip');
-      if (!panel) return;
-
-      panel.classList.toggle('hidden', !Demo.active);
-      if (btnLabel) btnLabel.textContent = Demo.active ? 'Reiniciar Demo' : 'Demo';
-      if (!Demo.active) {
-        setSpotlight(null);
-        return;
-      }
-
-      const step = DEMO_STEPS[Demo.stepIndex] || DEMO_STEPS[0];
-      const isLast = Demo.stepIndex >= DEMO_STEPS.length - 1;
-
-      if (badge) badge.textContent = `PAS ${step.num} DE ${DEMO_STEPS.length}`;
-      if (title) title.textContent = step.title;
-      if (desc) desc.textContent = step.desc;
-      if (act) act.textContent = Demo.paused ? '⏸ En pausa (prem Continuar)' : step.actionTxt;
-      if (pauseBtn) pauseBtn.textContent = Demo.paused ? '▶ Continuar' : '⏸ Pausar';
-      if (nextBtn) nextBtn.textContent = isLast ? '↺ Repetir Demo' : 'Següent pas →';
-
-      if (strip) {
-        strip.innerHTML = DEMO_STEPS.map((st, idx) => {
-          const done = idx < Demo.stepIndex;
-          const cur = idx === Demo.stepIndex;
-          const cls = cur
-            ? 'bg-amber-500 text-slate-950 font-black border-amber-300 shadow'
-            : (done ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40 font-bold' : 'bg-slate-950 text-slate-500 border-slate-800 font-semibold');
-          return `
-            <button data-jump-demo="${idx}" class="jump-demo-btn px-2 py-1.5 rounded-lg border text-[10px] font-mono-tech truncate transition ${cls}">
-              ${done ? '✓ ' : ''}${st.short}
-            </button>
-          `;
-        }).join('');
-
-        strip.querySelectorAll('.jump-demo-btn').forEach(b => {
-          b.addEventListener('click', () => runDemoStep(Number(b.dataset.jumpDemo)));
-        });
-      }
-    }
-
-    function startGuidedDemo() {
-      clearDemoTimers();
-      // Preparem el Tram 4 net perquè #01 Albert pugui fer la demo sempre des de zero
-      if (App.boxes[4] && App.boxes[4].countdownTimer) {
-        clearInterval(App.boxes[4].countdownTimer);
-        App.boxes[4].countdownTimer = null;
-      }
-      App.boxes[4] = { status: 'idle', countdownVal: 0, countdownTimer: null, lastTickTs: 0, lanes: { 1: null, 2: null } };
-      if (App.results[4]) delete App.results[4][1];
-      App.clubTab = 'tv';
-      App.catFilter = 'ALL';
-      App.phone.twoLaneMode = false;
-      App.phone.selectedC1 = null;
-      App.phone.selectedC2 = null;
-      App.phone.search = '';
-      App.phone.mode = 'stage';
-      App.phone.stageId = 4;
-
-      Demo.active = true;
-      Demo.paused = false;
-      // Amaguem el bloc d'explicació estàtica per deixar espai al panell viu de la demo
-      const easyBar = document.getElementById('easy-explain-bar');
-      if (easyBar) easyBar.classList.add('hidden');
-
-      runDemoStep(0);
-    }
-
-    function stopGuidedDemo() {
-      clearDemoTimers();
-      Demo.active = false;
-      Demo.paused = false;
-      Demo.stepIndex = -1;
-      setSpotlight(null);
-      renderDemoPanel();
-      showToast('Demo tancada · Ara pots provar-ho tu lliurement!');
-    }
-
-    function runDemoStep(idx) {
-      clearDemoTimers();
-      if (idx >= DEMO_STEPS.length) {
-        startGuidedDemo();
-        return;
-      }
-
-      Demo.stepIndex = idx;
-      const step = DEMO_STEPS[idx];
-      setSpotlight(step.spotlight);
-      renderDemoPanel();
-
-      // En mòbil petit, ensenyem el telèfon als passos 1-6 i la TV al pas 7
-      if (window.innerWidth < 1024) {
-        setMobileTab(idx === 6 ? 'club' : 'phone');
-      }
-
-      // Accions automàtiques reals per a cada pas
-      if (idx === 0) {
-        // PAS 1: Escanejar QR del Tram 4 (bloquejat amb PIN)
-        App.phone.mode = 'stage';
-        App.phone.stageId = 4;
-        App.phone.unlocked = false;
-        App.phone.pinBuffer = '';
-        App.phone.pinError = false;
-        App.clubTab = 'tv';
-        playTone(1046, '32n');
-        renderAll();
-      } else if (idx === 1) {
-        // PAS 2: Teclejar el PIN 4-5-8-0 dígit a dígit
-        App.phone.unlocked = false;
-        App.phone.pinBuffer = '';
-        renderPhone();
-        ['4', '5', '8', '0'].forEach((digit, i) => {
-          Demo.subTimers.push(setTimeout(() => {
-            if (!Demo.active) return;
-            App.phone.pinBuffer += digit;
-            playTone(520 + i * 70, '32n');
-            if (App.phone.pinBuffer === MARSHAL_PIN) {
-              checkPin();
-            } else {
-              renderPhone();
-            }
-          }, 600 + i * 520));
-        });
-      } else if (idx === 2) {
-        // PAS 3: Seleccionar el pilot #01 Albert de la llista de pendents
-        App.phone.unlocked = true;
-        App.boxes[4].status = 'idle';
-        App.phone.selectedC1 = null;
-        renderAll();
-        Demo.subTimers.push(setTimeout(() => {
-          if (!Demo.active) return;
-          assignDriverToPhone(1);
-          showToast('👆 Pilot seleccionat: #01 Albert (WRC)');
-        }, 1200));
-      } else if (idx === 3) {
-        // PAS 4: Donar la sortida (Semàfor 3-2-1-JA!)
-        App.phone.unlocked = true;
-        if (!App.phone.selectedC1) App.phone.selectedC1 = 1;
-        startStageRun(4, 3);
-      } else if (idx === 4) {
-        // PAS 5: Activar el botó gegant STOP / TRACK CALL en plena cursa
-        App.phone.unlocked = true;
-        const b = App.boxes[4];
-        if (b.status !== 'running') {
-          if (b.countdownTimer) clearInterval(b.countdownTimer);
-          b.status = 'running';
-          b.lastTickTs = performance.now();
-          if (!b.lanes[1]) {
-            b.lanes[1] = { driverId: 1, laps: 1, targetLaps: 3, elapsedMs: 4120, lapStartMs: 4120, bestLapMs: 4120, penSec: 0, finished: false, nextAutoLapMs: 8300 };
-          }
-        }
-        renderAll();
-        Demo.subTimers.push(setTimeout(() => {
-          if (!Demo.active) return;
-          if (App.boxes[4].status === 'running') toggleTrackCall(4);
-        }, 900));
-      } else if (idx === 5) {
-        // PAS 6: Reanudar i creuar el Pont DS fins a completar les 3 voltes (Meta automàtica)
-        App.phone.unlocked = true;
-        const b = App.boxes[4];
-        if (b.status === 'stopped') {
-          toggleTrackCall(4);
-        } else if (b.status !== 'running') {
-          b.status = 'running';
-          b.lastTickTs = performance.now();
-          b.lanes[1] = { driverId: 1, laps: 1, targetLaps: 3, elapsedMs: 4250, lapStartMs: 4250, bestLapMs: 4250, penSec: 0, finished: false, nextAutoLapMs: 999999 };
-          renderAll();
-        }
-        // Fem passar el cotxe pel Pont DS de manera neta fins a la meta
-        Demo.subTimers.push(setTimeout(() => {
-          if (!Demo.active) return;
-          if (App.boxes[4].status === 'running' && App.boxes[4].lanes[1] && App.boxes[4].lanes[1].laps < 2) {
-            triggerDsBridge(4, 1);
-          }
-        }, 1700));
-        Demo.subTimers.push(setTimeout(() => {
-          if (!Demo.active) return;
-          if (App.boxes[4].status === 'running' && App.boxes[4].lanes[1] && !App.boxes[4].lanes[1].finished) {
-            App.boxes[4].lanes[1].laps = 2;
-            triggerDsBridge(4, 1);
-          }
-        }, 3600));
-      } else if (idx === 6) {
-        // PAS 7: Confirmar i pujar el temps a la TV de Classificació General
-        App.phone.unlocked = true;
-        App.clubTab = 'tv';
-        const b = App.boxes[4];
-        if (b.status !== 'finished') {
-          if (b.countdownTimer) clearInterval(b.countdownTimer);
-          b.status = 'finished';
-          b.lanes[1] = { driverId: 1, laps: 3, targetLaps: 3, elapsedMs: 12684, lapStartMs: 12684, bestLapMs: 4110, penSec: 0, finished: true, nextAutoLapMs: 999999 };
-          renderAll();
-        }
-        Demo.subTimers.push(setTimeout(() => {
-          if (!Demo.active) return;
-          confirmStageResults(4);
-          const act = document.getElementById('demo-live-action');
-          if (act) act.textContent = '🎉 FET! Mira la fila verda a la TV!';
-        }, 1200));
-      }
-
-      // Programem el salt automàtic al següent pas si no està pausat
-      if (!Demo.paused && idx < DEMO_STEPS.length - 1) {
-        Demo.stepTimer = setTimeout(() => {
-          if (Demo.active && !Demo.paused) runDemoStep(idx + 1);
-        }, step.durationMs);
-      }
-    }
-
-    // =====================================================================
-    // AUDIO SINTETIZADO CON TONE.JS (CERO URLS EXTERNAS)
-    // =====================================================================
-    let synth = null;
-    function playTone(freq, dur = '16n', type = 'sine') {
-      if (!App.soundOn || typeof Tone === 'undefined') return;
-      try {
-        if (Tone.context.state !== 'running') Tone.start();
-        if (!synth) {
-          synth = new Tone.Synth({
-            oscillator: { type: 'triangle' },
-            envelope: { attack: 0.005, decay: 0.08, sustain: 0.1, release: 0.1 }
-          }).toDestination();
-          synth.volume.value = -10;
-        }
-        synth.oscillator.type = type;
-        synth.triggerAttackRelease(freq, dur);
-      } catch (e) {
-        // Ignorar si el navegador aún no permite audio
-      }
-    }
-
-    // Toast no bloqueante
     let toastTimer = null;
     function showToast(msg) {
       const el = document.getElementById('toast');
@@ -874,87 +578,26 @@
       toastTimer = setTimeout(() => {
         el.classList.remove('opacity-100');
         el.classList.add('opacity-0');
-      }, 2600);
+      }, 2800);
     }
 
-    // =====================================================================
-    // GENERADOR DE CÓDIGOS QR SVG DETERMINISTAS (ASPECTO REAL DE PEGATINA)
-    // =====================================================================
-    function generateQrSvg(seedStr, accent = '#0f172a') {
-      let hash = 2166136261;
-      for (let i = 0; i < seedStr.length; i++) {
-        hash ^= seedStr.charCodeAt(i);
-        hash = Math.imul(hash, 16777619);
-      }
-      const n = 21;
-      let rects = '';
-
-      const drawFinder = (ox, oy) => {
-        rects += `<rect x="${ox}" y="${oy}" width="7" height="7" fill="${accent}"/>`;
-        rects += `<rect x="${ox + 1}" y="${oy + 1}" width="5" height="5" fill="#ffffff"/>`;
-        rects += `<rect x="${ox + 2}" y="${oy + 2}" width="3" height="3" fill="${accent}"/>`;
-      };
-      drawFinder(0, 0);
-      drawFinder(n - 7, 0);
-      drawFinder(0, n - 7);
-
-      const inFinder = (x, y) =>
-        (x < 8 && y < 8) || (x >= n - 8 && y < 8) || (x < 8 && y >= n - 8);
-
-      for (let y = 0; y < n; y++) {
-        for (let x = 0; x < n; x++) {
-          if (inFinder(x, y)) continue;
-          hash ^= (hash << 13);
-          hash ^= (hash >>> 17);
-          hash ^= (hash << 5);
-          if ((hash >>> 0) % 100 < 48) {
-            rects += `<rect x="${x}" y="${y}" width="1" height="1" fill="${accent}"/>`;
-          }
-        }
-      }
-      return `<svg viewBox="-1 -1 ${n + 2} ${n + 2}" class="w-full h-full bg-white rounded-lg border border-slate-200">${rects}</svg>`;
-    }
-
-    // Formato limpio de tiempos en segundos con milésimas (ej. 13.482 s)
-    function fmtMs(ms) {
+    function formatMs(ms) {
       if (ms == null || isNaN(ms)) return '—';
-      return (ms / 1000).toFixed(3) + ' s';
+      const totalSec = ms / 1000;
+      const mins = Math.floor(totalSec / 60);
+      const secs = totalSec % 60;
+      if (mins > 0) {
+        return `${mins}:${secs.toFixed(3).padStart(6, '0')}`;
+      }
+      return `${secs.toFixed(3)}s`;
     }
 
-    // =====================================================================
-    // INICIALIZACIÓN DE DATOS REALISTAS DE UN RALLY EN CURSO
-    // =====================================================================
-    function initRallyData() {
-      STAGE_CATALOG.forEach(st => {
-        App.results[st.id] = {};
-        App.boxes[st.id] = {
-          status: 'idle',
-          countdownVal: 0,
-          countdownTimer: null,
-          lastTickTs: 0,
-          lanes: { 1: null, 2: null }
-        };
-      });
-
-      // Precargamos tiempos realistas en T1, T2, T3 y 3 pilotos en T4
-      // para que la Clasificación General cobre vida desde el primer segundo
-      // y en T4 queden 5 pilotos listos para que Albert pruebe el sistema
-      const presetTimes = {
-        1: { 1: 12840, 2: 13210, 3: 12990, 4: 13850, 5: 13120, 6: 13640, 7: 14110, 8: 13490 },
-        2: { 1: 14510, 2: 14920, 3: 14380, 4: 15240, 5: 14790, 6: 15020, 7: 15610, 8: 14880 },
-        3: { 1: 13620, 2: 13910, 3: 13780, 4: 14330, 5: 13540, 6: 14190, 7: 14680, 8: 14050 },
-        4: { 5: 13185, 6: 13890, 7: 14420 } // En T4 faltan Albert, Marc, Laura, David y Pol!
-      };
-
-      Object.entries(presetTimes).forEach(([stId, map]) => {
-        Object.entries(map).forEach(([dId, rawMs]) => {
-          App.results[Number(stId)][Number(dId)] = { rawMs, penSec: 0, totalMs: rawMs };
-        });
-      });
-    }
-
-    function getActiveStages() {
-      return STAGE_CATALOG.slice(0, App.numStages);
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
     }
 
     function getStage(id) {
@@ -965,725 +608,535 @@
       return App.drivers.find(d => d.id === id) || null;
     }
 
-    // Devuelve los pilotos que AÚN FALTAN por pasar el tramo seleccionado
-    function getPendingDrivers(stageId) {
-      const doneMap = App.results[stageId] || {};
-      return App.drivers.filter(d => !doneMap[d.id]);
+    // Sintetitzador Tone.js segur (sense fitxers externs)
+    let toneSynth = null;
+    function playTone(freq = 880, dur = '16n') {
+      if (!App.soundOn || typeof Tone === 'undefined') return;
+      try {
+        if (Tone.context && Tone.context.state !== 'running') {
+          Tone.start().catch(() => {});
+        }
+        if (!toneSynth) {
+          toneSynth = new Tone.Synth({
+            oscillator: { type: 'triangle' },
+            envelope: { attack: 0.005, decay: 0.08, sustain: 0.1, release: 0.08 }
+          }).toDestination();
+          toneSynth.volume.value = -10;
+        }
+        toneSynth.triggerAttackRelease(freq, dur);
+      } catch (err) {
+        // Ignorem errors d'àudio abans de la primera interacció
+      }
     }
 
-    // Calcula la clasificación general unificada sumando todos los tramos activos
-    function computeGeneralStandings() {
-      const activeIds = getActiveStages().map(s => s.id);
-      const rows = App.drivers
-        .filter(d => App.catFilter === 'ALL' || d.cat === App.catFilter)
-        .map(d => {
-          let totalMs = 0;
-          let stagesDone = 0;
-          const perStage = {};
-          activeIds.forEach(sid => {
-            const res = App.results[sid] && App.results[sid][d.id];
-            if (res) {
-              totalMs += res.totalMs;
-              stagesDone += 1;
-              perStage[sid] = res;
+    // =====================================================================
+    // MOTOR DE VEU EN CATALÀ (WEB SPEECH API AMB SELECCIÓ INTEL·LIGENT CA)
+    // =====================================================================
+    const VoiceEngine = {
+      speaking: false,
+      lastText: '',
+      _safetyTimer: null,
+      _resolveCurrent: null,
+      _activeUtterance: null,
+
+      getCatalanVoice() {
+        if (typeof window === 'undefined' || !('speechSynthesis' in window)) return null;
+        const voices = window.speechSynthesis.getVoices() || [];
+        if (!voices.length) return null;
+
+        // 1. Prioritat màxima: veus en català (ca-ES / ca)
+        let match = voices.find(v => /^ca([-_]|$)/i.test(v.lang));
+        if (match) return match;
+
+        // 2. Veus amb "catala" o noms habituals de veu catalana
+        match = voices.find(v => /catal|montse|joana|jordi|herena/i.test(v.name));
+        if (match) return match;
+
+        // 3. Reserva amigable en espanyol si el sistema no té paquet de català instal·lat
+        match = voices.find(v => /^es([-_]|$)/i.test(v.lang));
+        return match || voices[0];
+      },
+
+      setBadge(active, label) {
+        const badge = document.getElementById('demo-voice-badge');
+        const txt = document.getElementById('demo-voice-badge-text');
+        if (!badge) return;
+        if (active) {
+          badge.classList.remove('hidden');
+          badge.classList.add('inline-flex');
+          if (txt && label) txt.textContent = label;
+        } else {
+          badge.classList.add('hidden');
+          badge.classList.remove('inline-flex');
+        }
+      },
+
+      stop() {
+        clearTimeout(this._safetyTimer);
+        this.speaking = false;
+        this._activeUtterance = null;
+        this.setBadge(false);
+        try {
+          if ('speechSynthesis' in window) {
+            window.speechSynthesis.cancel();
+          }
+        } catch (err) {
+          // Segur en entorns sense síntesi de veu
+        }
+        if (this._resolveCurrent) {
+          const r = this._resolveCurrent;
+          this._resolveCurrent = null;
+          r();
+        }
+      },
+
+      speak(text) {
+        this.stop();
+        this.lastText = text || '';
+        if (!App.voiceOn || !text) return Promise.resolve();
+        if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
+          return Promise.resolve();
+        }
+
+        return new Promise((resolve) => {
+          this._resolveCurrent = resolve;
+          const finish = () => {
+            clearTimeout(this._safetyTimer);
+            this.speaking = false;
+            this._activeUtterance = null;
+            this.setBadge(false);
+            if (this._resolveCurrent === resolve) {
+              this._resolveCurrent = null;
+              resolve();
             }
-          });
-          return { driver: d, totalMs, stagesDone, perStage };
+          };
+
+          try {
+            const utter = new SpeechSynthesisUtterance(text);
+            const voice = this.getCatalanVoice();
+            if (voice) {
+              utter.voice = voice;
+              utter.lang = /^ca/i.test(voice.lang) ? voice.lang : 'ca-ES';
+            } else {
+              utter.lang = 'ca-ES';
+            }
+            utter.rate = 1.02;
+            utter.pitch = 1.0;
+
+            utter.onstart = () => {
+              this.speaking = true;
+              const isCa = voice && /^ca/i.test(voice.lang);
+              this.setBadge(true, isCa ? 'Veu en català parlant...' : 'Narrador parlant...');
+            };
+            utter.onend = finish;
+            utter.onerror = finish;
+
+            this._activeUtterance = utter;
+            this.speaking = true;
+            this.setBadge(true, 'Veu en català parlant...');
+            window.speechSynthesis.speak(utter);
+
+            // Temps màxim de seguretat per si algun navegador bloqueja onend
+            const estMs = Math.max(4500, Math.min(24000, text.length * 85));
+            this._safetyTimer = setTimeout(finish, estMs);
+          } catch (err) {
+            finish();
+          }
         });
-
-      // Ordenar primero por más tramos completados y luego por menor tiempo total
-      rows.sort((a, b) => {
-        if (b.stagesDone !== a.stagesDone) return b.stagesDone - a.stagesDone;
-        return a.totalMs - b.totalMs;
-      });
-      return rows;
-    }
+      }
+    };
 
     // =====================================================================
-    // MOTOR DE CRONOMETRATGE I RELÉS DE LA CAIXA KRONO
+    // GENERADOR DE CODIS QR VECTORIALS (SVG NET SENSE URLS EXTERNES)
     // =====================================================================
-    function startStageRun(stageId, delaySec = 3) {
-      const box = App.boxes[stageId];
-      const st = getStage(stageId);
-      const d1 = App.phone.selectedC1;
-      const d2 = App.phone.twoLaneMode ? App.phone.selectedC2 : null;
-
-      if (!d1 && !d2) {
-        showToast('Tria almenys un pilot abans de donar la sortida');
-        return;
+    function makeQrSvg(seedText, accent = '#0f172a') {
+      const size = 21;
+      let hash = 2166136261;
+      for (let i = 0; i < seedText.length; i++) {
+        hash ^= seedText.charCodeAt(i);
+        hash = Math.imul(hash, 16777619);
       }
 
-      if (box.countdownTimer) clearInterval(box.countdownTimer);
-      box.status = 'countdown';
-      box.countdownVal = delaySec;
-      box.lanes = {
-        1: d1 ? { driverId: d1, laps: 0, targetLaps: st.laps, elapsedMs: 0, lapStartMs: 0, bestLapMs: null, penSec: 0, finished: false, nextAutoLapMs: st.baseLapMs + Math.random() * 800 } : null,
-        2: d2 ? { driverId: d2, laps: 0, targetLaps: st.laps, elapsedMs: 0, lapStartMs: 0, bestLapMs: null, penSec: 0, finished: false, nextAutoLapMs: st.baseLapMs + Math.random() * 900 } : null
+      const isFinder = (r, c) =>
+        (r < 7 && c < 7) || (r < 7 && c >= size - 7) || (r >= size - 7 && c < 7);
+
+      const cells = [];
+      for (let r = 0; r < size; r++) {
+        for (let c = 0; c < size; c++) {
+          if (isFinder(r, c)) continue;
+          const v = Math.imul(hash ^ (r * 73856093) ^ (c * 19349663), 2654435761) >>> 0;
+          if ((v % 100) < 46) {
+            cells.push(`<rect x="${c + 2}" y="${r + 2}" width="1" height="1" fill="${accent}"/>`);
+          }
+        }
+      }
+
+      const finder = (x, y) => `
+        <rect x="${x}" y="${y}" width="7" height="7" rx="0.8" fill="${accent}"/>
+        <rect x="${x + 1}" y="${y + 1}" width="5" height="5" rx="0.4" fill="#ffffff"/>
+        <rect x="${x + 2}" y="${y + 2}" width="3" height="3" rx="0.3" fill="${accent}"/>
+      `;
+
+      return `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 25 25" class="w-full h-full rounded-lg bg-white p-0.5">
+          <rect width="25" height="25" fill="#ffffff"/>
+          ${finder(2, 2)}
+          ${finder(16, 2)}
+          ${finder(2, 16)}
+          ${cells.join('')}
+        </svg>
+      `;
+    }
+
+    // =====================================================================
+    // ESTAT DE LES CAIXES FÍSIQUES KRONO (TRAMS 1 A 8) I DADES INICIALS
+    // =====================================================================
+    function createEmptyBox(stageId) {
+      const st = getStage(stageId);
+      return {
+        stageId,
+        status: 'idle',       // 'idle' | 'countdown' | 'running' | 'paused' | 'finished'
+        countdownVal: 3,
+        relayOn: false,
+        lanes: {
+          1: createEmptyLane(st.laps),
+          2: createEmptyLane(st.laps)
+        }
+      };
+    }
+
+    function createEmptyLane(targetLaps) {
+      return {
+        driverId: null,
+        laps: 0,
+        targetLaps: targetLaps || 3,
+        elapsedMs: 0,
+        lastLapMs: null,
+        bestLapMs: null,
+        penaltySec: 0,
+        finished: false,
+        nextAutoPassMs: 0
+      };
+    }
+
+    function initRallyData() {
+      App.results = {};
+      App.drivers.forEach(d => { App.results[d.id] = {}; });
+
+      // Omplim T1, T2 i T3 ja correguts i T4 parcial (pilots 5..8) perquè la TV ja tingui vida
+      const seedTimes = {
+        1: { 1: 11840, 2: 13210, 3: 12450 },
+        2: { 1: 12190, 2: 13540, 3: 12810 },
+        3: { 1: 11720, 2: 13105, 3: 12520 },
+        4: { 1: 12650, 2: 14020, 3: 13290 },
+        5: { 1: 12010, 2: 13380, 3: 12690, 4: 11320 },
+        6: { 1: 12480, 2: 13890, 3: 13040, 4: 11890 },
+        7: { 1: 12910, 2: 14310, 3: 13620, 4: 12240 },
+        8: { 1: 12330, 2: 13720, 3: 12950, 4: 11680 }
       };
 
-      playTone(440, '16n');
+      Object.keys(seedTimes).forEach(did => {
+        const dId = Number(did);
+        Object.keys(seedTimes[did]).forEach(sid => {
+          const sId = Number(sid);
+          const ms = seedTimes[did][sid];
+          App.results[dId][sId] = { timeMs: ms, penaltySec: 0, totalMs: ms };
+        });
+      });
+
+      App.boxes = {};
+      STAGE_CATALOG.forEach(st => {
+        App.boxes[st.id] = createEmptyBox(st.id);
+      });
+    }
+
+    function getCurrentBox() {
+      return App.boxes[App.phone.stageId] || App.boxes[4];
+    }
+
+    function getPendingDrivers(stageId) {
+      return App.drivers.filter(d => !(App.results[d.id] && App.results[d.id][stageId]));
+    }
+
+    // =====================================================================
+    // MOTOR DE CURSA EN DIRECTE (SEMÀFOR, VOLTES, STOP I CONFIRMACIÓ)
+    // =====================================================================
+    let countdownTimers = {};
+
+    function startStageRun(stageId, d1Id, d2Id = null) {
+      const box = App.boxes[stageId];
+      const st = getStage(stageId);
+      if (!box || !d1Id) return;
+
+      clearInterval(countdownTimers[stageId]);
+      box.status = 'countdown';
+      box.countdownVal = 3;
+      box.relayOn = false;
+      box.lanes[1] = {
+        ...createEmptyLane(st.laps),
+        driverId: d1Id,
+        nextAutoPassMs: st.baseLapMs + Math.round((Math.random() - 0.5) * 450)
+      };
+      box.lanes[2] = d2Id ? {
+        ...createEmptyLane(st.laps),
+        driverId: d2Id,
+        nextAutoPassMs: st.baseLapMs + Math.round((Math.random() - 0.5) * 500)
+      } : createEmptyLane(st.laps);
+
+      playTone(523, '16n');
       renderAll();
 
-      box.countdownTimer = setInterval(() => {
+      countdownTimers[stageId] = setInterval(() => {
+        if (box.status !== 'countdown') {
+          clearInterval(countdownTimers[stageId]);
+          return;
+        }
         box.countdownVal -= 1;
         if (box.countdownVal > 0) {
-          playTone(440, '16n');
+          playTone(523, '16n');
           renderAll();
         } else {
-          clearInterval(box.countdownTimer);
-          box.countdownTimer = null;
+          clearInterval(countdownTimers[stageId]);
           box.status = 'running';
-          box.lastTickTs = performance.now();
-          playTone(880, '8n', 'sawtooth');
-          showToast(`SORTIDA ${st.code}! Gas activat a la pista`);
+          box.relayOn = true;
+          playTone(1046, '8n');
           renderAll();
         }
-      }, 1000);
+      }, 650);
     }
 
-    // Pas pel Pont DS (òptic) a Carril 1 o Carril 2
-    function triggerDsBridge(stageId, laneNum) {
-      const box = App.boxes[stageId];
-      if (!box || box.status !== 'running') return;
-      const lane = box.lanes[laneNum];
-      if (!lane || lane.finished) return;
-
-      const lapTime = Math.max(1200, lane.elapsedMs - lane.lapStartMs);
-      lane.laps += 1;
-      lane.lapStartMs = lane.elapsedMs;
-      if (lane.bestLapMs === null || lapTime < lane.bestLapMs) {
-        lane.bestLapMs = lapTime;
-      }
-
-      const st = getStage(stageId);
-      lane.nextAutoLapMs = lane.elapsedMs + st.baseLapMs + (Math.random() * 700 - 300);
-
-      if (lane.laps >= lane.targetLaps) {
-        lane.finished = true;
-        playTone(1046, '8n', 'triangle');
-        const drv = getDriver(lane.driverId);
-        showToast(`🏁 Meta C${laneNum} (${drv ? drv.name : ''}): ${fmtMs(lane.elapsedMs)} · Cotxe frenat sol!`);
-      } else {
-        playTone(660, '32n');
-      }
-
-      const activeLanes = [box.lanes[1], box.lanes[2]].filter(Boolean);
-      if (activeLanes.length > 0 && activeLanes.every(l => l.finished)) {
-        box.status = 'finished';
-      }
-      renderAll();
-    }
-
-    // Botó STOP / TRACK CALL (Talla corrent i frena en sec)
-    function toggleTrackCall(stageId) {
+    function toggleStageStop(stageId) {
       const box = App.boxes[stageId];
       if (!box) return;
       if (box.status === 'running') {
-        box.status = 'stopped';
-        playTone(220, '8n', 'square');
-        showToast('■ STOP ACTIVAT: Corrent tallat i cotxe frenat en sec');
-        renderAll();
-      } else if (box.status === 'stopped') {
+        box.status = 'paused';
+        box.relayOn = false;
+        playTone(220, '8n');
+        showToast(`■ STOP activat al ${getStage(stageId).code}: relés tallats i cotxe frenat!`);
+      } else if (box.status === 'paused') {
         box.status = 'running';
-        box.lastTickTs = performance.now();
-        playTone(784, '16n');
-        showToast('▶ Cursa reanudada · Gas actiu');
-        renderAll();
-      } else if (box.status === 'countdown') {
-        clearInterval(box.countdownTimer);
-        box.countdownTimer = null;
-        box.status = 'idle';
-        playTone(200, '8n', 'square');
-        showToast('Sortida cancel·lada');
-        renderAll();
+        box.relayOn = true;
+        playTone(880, '16n');
+        showToast(`▶ Cursa represa al ${getStage(stageId).code}`);
       }
+      renderAll();
     }
 
-    // Afegir penalització ràpida (+5s o +10s)
+    function triggerBridgePass(stageId, laneNum) {
+      const box = App.boxes[stageId];
+      const st = getStage(stageId);
+      if (!box || box.status !== 'running') return;
+      const lane = box.lanes[laneNum];
+      if (!lane || !lane.driverId || lane.finished) return;
+
+      // Calculem el temps d'aquesta volta
+      const prevTotal = lane.laps === 0 ? 0 : (lane._lastPassMs || 0);
+      const lapMs = Math.max(1200, lane.elapsedMs - prevTotal);
+      lane._lastPassMs = lane.elapsedMs;
+      lane.lastLapMs = lapMs;
+      if (lane.bestLapMs == null || lapMs < lane.bestLapMs) {
+        lane.bestLapMs = lapMs;
+      }
+      lane.laps += 1;
+      playTone(laneNum === 1 ? 1175 : 1318, '32n');
+
+      if (lane.laps >= lane.targetLaps) {
+        lane.finished = true;
+        lane.nextAutoPassMs = Infinity;
+        playTone(1568, '8n');
+      } else {
+        lane.nextAutoPassMs = lane.elapsedMs + st.baseLapMs + Math.round((Math.random() - 0.5) * 450);
+      }
+
+      // Si tots els carrils actius han acabat, la Caixa Krono frena sola!
+      const activeLanes = [box.lanes[1], box.lanes[2]].filter(l => l.driverId);
+      if (activeLanes.length > 0 && activeLanes.every(l => l.finished)) {
+        box.status = 'finished';
+        box.relayOn = false;
+        showToast(`🏁 Meta completada al ${st.code}! La Caixa Krono ha frenat sola.`);
+      }
+
+      renderAll();
+    }
+
     function addPenalty(stageId, laneNum, sec) {
       const box = App.boxes[stageId];
-      if (!box || !box.lanes[laneNum]) return;
-      box.lanes[laneNum].penSec += sec;
-      playTone(330, '16n');
-      showToast(`Penalització +${sec}s posada al Carril ${laneNum}`);
+      if (!box || !box.lanes[laneNum] || !box.lanes[laneNum].driverId) return;
+      box.lanes[laneNum].penaltySec = Math.max(0, box.lanes[laneNum].penaltySec + sec);
+      playTone(392, '32n');
       renderAll();
     }
 
-    // Confirmar i pujar el temps a la TV del club
     function confirmStageResults(stageId) {
       const box = App.boxes[stageId];
-      if (!box) return;
-      const uploadedNames = [];
-      [1, 2].forEach(n => {
-        const lane = box.lanes[n];
-        if (!lane) return;
-        const rawMs = Math.round(lane.elapsedMs);
-        const totalMs = rawMs + lane.penSec * 1000;
-        App.results[stageId][lane.driverId] = { rawMs, penSec: lane.penSec, totalMs };
-        App.lastUpdatedDriverId = lane.driverId;
-        const drv = getDriver(lane.driverId);
-        if (drv) uploadedNames.push(`${drv.name} (${fmtMs(totalMs)})`);
+      const st = getStage(stageId);
+      if (!box || box.status !== 'finished') return;
+
+      let uploadedNames = [];
+      [1, 2].forEach(ln => {
+        const lane = box.lanes[ln];
+        if (lane && lane.driverId) {
+          const totalMs = Math.round(lane.elapsedMs) + lane.penaltySec * 1000;
+          if (!App.results[lane.driverId]) App.results[lane.driverId] = {};
+          App.results[lane.driverId][stageId] = {
+            timeMs: Math.round(lane.elapsedMs),
+            penaltySec: lane.penaltySec,
+            totalMs
+          };
+          App.lastUpdatedDriverId = lane.driverId;
+          const dr = getDriver(lane.driverId);
+          if (dr) uploadedNames.push(`#${dr.dorsal} ${dr.name}`);
+        }
       });
 
-      box.status = 'idle';
-      box.lanes = { 1: null, 2: null };
-      if (App.phone.stageId === stageId) {
-        App.phone.selectedC1 = null;
-        App.phone.selectedC2 = null;
-      }
+      // Reiniciem la caixa per al següent pilot
+      App.boxes[stageId] = createEmptyBox(stageId);
+      App.phone.selectedC1 = null;
+      App.phone.selectedC2 = null;
 
-      playTone(987, '16n');
-      setTimeout(() => playTone(1318, '8n'), 90);
-      showToast(`✓ Pujat a la TV del Club: ${uploadedNames.join(' · ')}`);
+      playTone(1046, '16n');
+      setTimeout(() => playTone(1318, '8n'), 110);
+      showToast(`✅ Temps pujat a la TV (${st.code}): ${uploadedNames.join(' · ')}`);
+      renderAll();
+
+      // Netegem el flash verd després de 2 segons
+      setTimeout(() => {
+        App.lastUpdatedDriverId = null;
+      }, 2200);
+    }
+
+    function resetStageBox(stageId) {
+      clearInterval(countdownTimers[stageId]);
+      App.boxes[stageId] = createEmptyBox(stageId);
       renderAll();
     }
 
-    function resetStageRun(stageId) {
-      const box = App.boxes[stageId];
-      if (!box) return;
-      if (box.countdownTimer) clearInterval(box.countdownTimer);
-      box.status = 'idle';
-      box.lanes = { 1: null, 2: null };
-      showToast('Passada anul·lada · Llista per repetir');
-      renderAll();
-    }
+    // Bucle de temps real (cada 60 ms) per fer avançar els cronos i el pas automàtic
+    let lastTick = performance.now();
+    function tickBoxes() {
+      const now = performance.now();
+      const dt = Math.min(180, now - lastTick);
+      lastTick = now;
 
-    // Bucle en temps real (60 FPS)
-    function tickLoop(now) {
-      requestAnimationFrame(tickLoop);
-      const autoPassEl = document.getElementById('chk-autopass');
-      const autoPass = autoPassEl ? autoPassEl.checked : true;
+      const autoChk = document.getElementById('chk-autopass');
+      const autoPass = autoChk ? autoChk.checked : true;
       let anyRunning = false;
 
-      getActiveStages().forEach(st => {
+      STAGE_CATALOG.slice(0, App.numStages).forEach(st => {
         const box = App.boxes[st.id];
         if (!box || box.status !== 'running') return;
         anyRunning = true;
-        const dt = Math.min(100, now - box.lastTickTs);
-        box.lastTickTs = now;
 
-        [1, 2].forEach(n => {
-          const lane = box.lanes[n];
-          if (!lane || lane.finished) return;
+        [1, 2].forEach(ln => {
+          const lane = box.lanes[ln];
+          if (!lane || !lane.driverId || lane.finished) return;
           lane.elapsedMs += dt;
-          if (autoPass && !Demo.active && lane.elapsedMs >= lane.nextAutoLapMs) {
-            triggerDsBridge(st.id, n);
+          if (autoPass && lane.elapsedMs >= lane.nextAutoPassMs) {
+            triggerBridgePass(st.id, ln);
           }
         });
       });
 
       if (anyRunning) {
-        const curBox = App.boxes[App.phone.stageId];
-        if (curBox && curBox.status === 'running') {
-          [1, 2].forEach(n => {
-            const el = document.getElementById(`live-chrono-${n}`);
-            if (el && curBox.lanes[n]) el.textContent = fmtMs(curBox.lanes[n].elapsedMs);
-          });
-          const lockInfo = document.getElementById('lock-live-esp');
-          if (lockInfo && curBox.lanes[1]) {
-            const l1 = curBox.lanes[1];
-            lockInfo.textContent = `Tram ${getStage(App.phone.stageId).code}: Volta ${l1.laps}/${l1.targetLaps} · ${fmtMs(l1.elapsedMs)}`;
-          }
+        updateLiveTimersDom();
+      }
+    }
+
+    function updateLiveTimersDom() {
+      const box = getCurrentBox();
+      if (!box) return;
+      [1, 2].forEach(ln => {
+        const el = document.getElementById(`live-timer-c${ln}`);
+        const lane = box.lanes[ln];
+        if (el && lane && lane.driverId) {
+          el.textContent = formatMs(lane.elapsedMs);
         }
-        getActiveStages().forEach(st => {
-          const b = App.boxes[st.id];
-          const el = document.getElementById(`mon-time-${st.id}`);
-          if (el && b && b.status === 'running' && b.lanes[1]) {
-            el.textContent = fmtMs(b.lanes[1].elapsedMs);
-          }
-        });
+      });
+
+      const lockEsp = document.getElementById('lock-live-esp');
+      if (lockEsp && box.lanes[1].driverId) {
+        const dr = getDriver(box.lanes[1].driverId);
+        lockEsp.textContent = `${getStage(box.stageId).code} · #${dr ? dr.dorsal : '--'} · Volta ${box.lanes[1].laps}/${box.lanes[1].targetLaps} · ${formatMs(box.lanes[1].elapsedMs)}`;
       }
     }
 
     // =====================================================================
-    // RENDERITZAT DE LA PANTALLA DEL MÒBIL DEL COMISSARI (EN CATALÀ)
+    // CANVI DE PESTANYA EN PANTALLES PETITES (MÒBIL VS TV DEL CLUB)
     // =====================================================================
-    function updateGuideBar() {
-      const pill = document.getElementById('guide-step-pill');
-      const txt = document.getElementById('guide-step-text');
-      const box = App.boxes[App.phone.stageId];
-      if (!pill || !txt) return;
+    function setMobileTab(tab) {
+      const colPhone = document.getElementById('col-phone');
+      const colClub = document.getElementById('col-club');
+      const btnPhone = document.getElementById('mob-tab-phone');
+      const btnClub = document.getElementById('mob-tab-club');
+      if (!colPhone || !colClub) return;
 
-      if (App.phone.mode === 'live') {
-        pill.textContent = 'MODE PÚBLIC';
-        txt.innerHTML = 'Estàs veient el <strong>QR Públic de Temps</strong> (només mirar). Toca <strong>📷 QR</strong> a dalt o una pista a la TV per tornar.';
-      } else if (!App.phone.unlocked) {
-        pill.textContent = 'PAS 1 / 4';
-        txt.innerHTML = 'Acabes d\'escanejar el QR del <strong>Tram ' + App.phone.stageId + '</strong>. Posa el PIN <strong>4580</strong> (o prem el botó blau ràpid) per desbloquejar-lo, o prem <strong>▶ Demo</strong> a dalt!';
-      } else if (box.status === 'idle') {
-        pill.textContent = 'PAS 2 / 4';
-        txt.innerHTML = 'Toca un <strong>pilot que falti</strong> a la llista (els que ja han passat no surten) i prem el botó verd <strong>▶ DONAR SORTIDA</strong>.';
-      } else if (box.status === 'countdown' || box.status === 'running' || box.status === 'stopped') {
-        pill.textContent = 'PAS 3 / 4';
-        txt.innerHTML = 'El cotxe corre! Prova el botó vermell <strong>■ STOP</strong> o la icona <strong>💤</strong> de dalt per veure què passa si s\'apaga el mòbil.';
-      } else if (box.status === 'finished') {
-        pill.textContent = 'PAS 4 / 4';
-        txt.innerHTML = 'La Caixa Krono ha frenat el cotxe sola! Prem <strong>✓ CONFIRMAR I PUJAR A LA TV</strong> i mira la taula de la dreta.';
+      const isPhone = tab === 'phone';
+      colPhone.classList.toggle('hidden', !isPhone);
+      colPhone.classList.toggle('flex', isPhone);
+      colClub.classList.toggle('hidden', isPhone);
+      colClub.classList.toggle('flex', !isPhone);
+
+      if (btnPhone) {
+        btnPhone.className = isPhone
+          ? 'flex-1 py-2 rounded-xl text-xs font-extrabold bg-sky-600 text-white transition'
+          : 'flex-1 py-2 rounded-xl text-xs font-extrabold bg-slate-800 text-slate-300 transition';
+      }
+      if (btnClub) {
+        btnClub.className = !isPhone
+          ? 'flex-1 py-2 rounded-xl text-xs font-extrabold bg-sky-600 text-white transition'
+          : 'flex-1 py-2 rounded-xl text-xs font-extrabold bg-slate-800 text-slate-300 transition';
       }
     }
 
-    function renderPhone() {
-      const screen = document.getElementById('phone-screen');
-      const urlEl = document.getElementById('phone-url');
-      const espBadge = document.getElementById('esp-relay-badge');
-      const btnDs1 = document.getElementById('btn-sim-ds-c1');
-      const btnDs2 = document.getElementById('btn-sim-ds-c2');
-      if (!screen) return;
+    // =====================================================================
+    // CÀMERA QR SIMULADA DINS DEL MÒBIL
+    // =====================================================================
+    function openQrScanner() {
+      const ov = document.getElementById('phone-qr-overlay');
+      const stHost = document.getElementById('qr-modal-stages');
+      const drHost = document.getElementById('qr-modal-drivers');
+      if (!ov) return;
 
-      const st = getStage(App.phone.stageId);
-      const box = App.boxes[st.id];
+      App.phone.qrOpen = true;
+      ov.classList.remove('hidden');
 
-      if (urlEl) {
-        urlEl.textContent = App.phone.mode === 'live'
-          ? 'http://krono.local/live'
-          : `http://krono.local/t${st.id}`;
-      }
-      if (espBadge) {
-        if (box.status === 'running') {
-          espBadge.textContent = 'RELÉS: GAS ACTIU';
-          espBadge.className = 'text-[10px] font-mono-tech font-bold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
-        } else if (box.status === 'countdown') {
-          espBadge.textContent = 'SEMÀFOR · ESPERANT';
-          espBadge.className = 'text-[10px] font-mono-tech font-bold px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40';
-        } else {
-          espBadge.textContent = 'RELÉS: FRENAT (STOP)';
-          espBadge.className = 'text-[10px] font-mono-tech font-bold px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/30';
-        }
-      }
-      if (btnDs1) btnDs1.disabled = !(box.status === 'running' && box.lanes[1] && !box.lanes[1].finished);
-      if (btnDs2) btnDs2.disabled = !(box.status === 'running' && box.lanes[2] && !box.lanes[2].finished);
-
-      updateGuideBar();
-
-      // MODE A: QR PÚBLIC DE TEMPS EN DIRECTE (NOMÉS LECTURA)
-      if (App.phone.mode === 'live') {
-        const rows = computeGeneralStandings();
-        const leaderMs = rows.length ? rows[0].totalMs : 0;
-        const leaderStages = rows.length ? rows[0].stagesDone : 0;
-        screen.innerHTML = `
-          <div class="p-3.5 bg-gradient-to-r from-emerald-950 to-slate-900 border-b border-emerald-500/30 flex items-center justify-between">
-            <div>
-              <div class="text-[10px] font-mono-tech font-black text-emerald-400 uppercase">Només Mirar · QR Públic</div>
-              <div class="text-sm font-black text-white">Temps en Directe</div>
-            </div>
-            <button id="btn-back-to-stage" class="px-2.5 py-1.5 rounded-lg bg-sky-600 text-white text-[11px] font-bold">
-              Anar a ${st.code} →
-            </button>
-          </div>
-          <div class="p-3 space-y-2 flex-1">
-            ${rows.map((r, idx) => {
-              const gap = idx === 0 ? 'LÍDER' : (r.stagesDone === leaderStages ? '+' + fmtMs(r.totalMs - leaderMs) : `${r.stagesDone}/${App.numStages} trams`);
-              return `
-                <div class="rounded-xl bg-slate-900 border border-slate-800 px-3 py-2 flex items-center justify-between">
-                  <div class="flex items-center gap-2.5">
-                    <span class="w-6 h-6 rounded-lg ${idx === 0 ? 'bg-amber-500 text-slate-950' : 'bg-slate-800 text-slate-300'} font-mono-tech font-black text-xs flex items-center justify-center">${idx + 1}</span>
-                    <div>
-                      <div class="text-xs font-extrabold text-white">#${r.driver.dorsal} ${r.driver.name}</div>
-                      <div class="text-[10px] text-slate-400">${r.driver.cat} · ${r.stagesDone} trams</div>
-                    </div>
-                  </div>
-                  <div class="text-right">
-                    <div class="text-xs font-mono-tech font-black text-emerald-400">${fmtMs(r.totalMs)}</div>
-                    <div class="text-[10px] font-mono-tech text-slate-400">${gap}</div>
-                  </div>
-                </div>
-              `;
-            }).join('')}
-          </div>
-        `;
-        const backBtn = document.getElementById('btn-back-to-stage');
-        if (backBtn) backBtn.addEventListener('click', () => { App.phone.mode = 'stage'; renderAll(); });
-        return;
-      }
-
-      // MODE B: PANTALLA DE SEGURETAT (PIN DE COMISSARI)
-      if (!App.phone.unlocked) {
-        const dots = [0, 1, 2, 3].map(i => {
-          const filled = i < App.phone.pinBuffer.length;
-          return `<div class="w-4 h-4 rounded-full border-2 ${filled ? 'bg-sky-400 border-sky-400' : 'border-slate-600'}"></div>`;
-        }).join('');
-
-        screen.innerHTML = `
-          <div class="p-4 bg-slate-900 border-b border-slate-800 flex items-center justify-between">
-            <div>
-              <span class="text-[10px] font-mono-tech font-black uppercase px-2 py-0.5 rounded bg-sky-500/20 text-sky-300">${st.code} · ${st.name}</span>
-              <div class="text-sm font-black text-white mt-1">Posa el PIN de Comissari</div>
-            </div>
-            <span class="text-xl">🔒</span>
-          </div>
-
-          <div class="p-5 flex-1 flex flex-col justify-between">
-            <div class="text-center">
-              <p class="text-xs text-slate-400 leading-relaxed">
-                Així ningú del públic pot tocar o parar la cursa fent broma. Només es posa <strong>1 vegada al matí</strong>.
-              </p>
-              <div class="flex justify-center gap-3.5 my-5">${dots}</div>
-              ${App.phone.pinError ? `<div class="text-xs font-bold text-rose-400 mb-2">PIN incorrecte · Prova amb 4580</div>` : `<div class="text-[11px] font-mono-tech text-amber-300 mb-2">PIN de prova: 4580</div>`}
-            </div>
-
-            <div class="grid grid-cols-3 gap-2 max-w-[260px] mx-auto w-full">
-              ${['1','2','3','4','5','6','7','8','9','⌫','0','OK'].map(k => `
-                <button data-pin="${k}" class="pin-key py-3 rounded-2xl ${k === 'OK' ? 'bg-emerald-600 hover:bg-emerald-500 text-white' : 'bg-slate-900 hover:bg-slate-800 text-white border border-slate-800'} font-mono-tech font-black text-base transition active:scale-95">
-                  ${k}
-                </button>
-              `).join('')}
-            </div>
-
-            <div class="mt-4 flex flex-col gap-2">
-              <button id="btn-autofill-pin" class="w-full py-2.5 rounded-xl bg-sky-600/20 hover:bg-sky-600/30 text-sky-300 border border-sky-500/40 text-xs font-extrabold transition">
-                ⚡ Posar el PIN automàticament (4580)
-              </button>
-              <button id="btn-view-public" class="w-full py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-400 text-[11px] font-bold transition">
-                Entrar com a Espectador (Només veure temps)
-              </button>
-            </div>
-          </div>
-        `;
-
-        screen.querySelectorAll('.pin-key').forEach(btn => {
+      if (stHost) {
+        stHost.innerHTML = STAGE_CATALOG.slice(0, App.numStages).map(st => `
+          <button data-scan-stage="${st.id}" class="py-2 px-1.5 rounded-xl bg-slate-900 hover:bg-amber-500/20 border border-slate-700 hover:border-amber-400 text-center transition">
+            <div class="font-mono-tech font-black text-xs text-amber-400">${st.code}</div>
+            <div class="text-[9px] text-slate-300 truncate">${st.name}</div>
+          </button>
+        `).join('');
+        stHost.querySelectorAll('[data-scan-stage]').forEach(btn => {
           btn.addEventListener('click', () => {
-            const k = btn.dataset.pin;
-            App.phone.pinError = false;
-            playTone(520, '32n');
-            if (k === '⌫') {
-              App.phone.pinBuffer = App.phone.pinBuffer.slice(0, -1);
-            } else if (k === 'OK') {
-              checkPin();
-              return;
-            } else if (App.phone.pinBuffer.length < 4) {
-              App.phone.pinBuffer += k;
-              if (App.phone.pinBuffer.length === 4) {
-                checkPin();
-                return;
-              }
-            }
-            renderPhone();
+            scanStageQr(Number(btn.dataset.scanStage));
+            closeQrScanner();
           });
         });
-
-        const autoBtn = document.getElementById('btn-autofill-pin');
-        if (autoBtn) autoBtn.addEventListener('click', () => {
-          App.phone.pinBuffer = MARSHAL_PIN;
-          checkPin();
-        });
-        const pubBtn = document.getElementById('btn-view-public');
-        if (pubBtn) pubBtn.addEventListener('click', () => {
-          App.phone.mode = 'live';
-          renderAll();
-        });
-        return;
       }
 
-      const stageHeaderHtml = `
-        <div class="px-3.5 py-2.5 bg-slate-900 border-b border-slate-800 flex items-center justify-between gap-2">
-          <div>
-            <div class="flex items-center gap-1.5">
-              <span class="px-2 py-0.5 rounded-md font-mono-tech font-black text-[11px] text-slate-950" style="background:${st.color}">${st.code}</span>
-              <span class="text-xs font-black text-white">${st.name}</span>
-            </div>
-            <div class="text-[10px] font-mono-tech text-slate-400 mt-0.5">Caixa KPR-${st.code} · 14.8V · ${st.laps} voltes</div>
-          </div>
-          <span class="px-2 py-0.5 rounded-full text-[10px] font-mono-tech font-bold ${box.status === 'running' ? 'bg-emerald-500/20 text-emerald-300' : 'bg-slate-800 text-slate-300'}">
-            ● CONNECTAT
-          </span>
-        </div>
-      `;
-
-      // MODE C: TRIAR PILOT QUE FALTA
-      if (box.status === 'idle') {
-        const pending = getPendingDrivers(st.id);
-        const q = App.phone.search.trim().toLowerCase();
-        const filtered = pending.filter(d => !q || d.name.toLowerCase().includes(q) || d.dorsal.includes(q) || d.cat.toLowerCase().includes(q));
-        const drv1 = getDriver(App.phone.selectedC1);
-        const drv2 = getDriver(App.phone.selectedC2);
-
-        screen.innerHTML = `
-          ${stageHeaderHtml}
-          <div class="p-3.5 flex-1 flex flex-col gap-3">
-            <div class="flex items-center justify-between bg-slate-900 rounded-xl p-1 border border-slate-800">
-              <button id="btn-mode-1c" class="flex-1 py-1.5 rounded-lg text-[11px] font-extrabold transition ${!App.phone.twoLaneMode ? 'bg-sky-600 text-white' : 'text-slate-400'}">1 Pilot (C1)</button>
-              <button id="btn-mode-2c" class="flex-1 py-1.5 rounded-lg text-[11px] font-extrabold transition ${App.phone.twoLaneMode ? 'bg-sky-600 text-white' : 'text-slate-400'}">2 Pilots alhora</button>
-            </div>
-
-            <div class="space-y-1.5">
-              <div class="rounded-xl bg-slate-900 border ${drv1 ? 'border-sky-500/60' : 'border-slate-800'} px-3 py-2 flex items-center justify-between">
-                <div class="text-xs">
-                  <span class="font-mono-tech font-black text-sky-400 mr-1.5">C1:</span>
-                  ${drv1 ? `<strong class="text-white">#${drv1.dorsal} ${drv1.name}</strong> <span class="text-[10px] text-slate-400">(${drv1.cat})</span>` : `<span class="text-slate-500">Toca un pilot a sota...</span>`}
-                </div>
-                ${drv1 ? `<button id="clr-c1" class="text-xs text-rose-400 font-bold px-1.5">✕</button>` : ''}
-              </div>
-              ${App.phone.twoLaneMode ? `
-                <div class="rounded-xl bg-slate-900 border ${drv2 ? 'border-amber-500/60' : 'border-slate-800'} px-3 py-2 flex items-center justify-between">
-                  <div class="text-xs">
-                    <span class="font-mono-tech font-black text-amber-400 mr-1.5">C2:</span>
-                    ${drv2 ? `<strong class="text-white">#${drv2.dorsal} ${drv2.name}</strong> <span class="text-[10px] text-slate-400">(${drv2.cat})</span>` : `<span class="text-slate-500">Toca el 2n pilot...</span>`}
-                  </div>
-                  ${drv2 ? `<button id="clr-c2" class="text-xs text-rose-400 font-bold px-1.5">✕</button>` : ''}
-                </div>
-              ` : ''}
-            </div>
-
-            ${(drv1 || drv2) ? `
-              <div class="grid grid-cols-1 gap-1.5">
-                <button id="btn-start-now" class="w-full py-3 rounded-2xl bg-gradient-to-r from-emerald-600 to-emerald-500 hover:from-emerald-500 hover:to-emerald-400 text-white font-black text-sm shadow-lg shadow-emerald-500/20 transition active:scale-95">
-                  ▶ DONAR SORTIDA (SEMÀFOR 3-2-1)
-                </button>
-                <button id="btn-start-delay" class="w-full py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-400/40 font-bold text-[11px] transition">
-                  ⏱ Sortida amb 5s de marge (Sense comissari)
-                </button>
-              </div>
-            ` : ''}
-
-            <div class="flex items-center justify-between mt-1">
-              <span class="text-[10px] font-mono-tech font-black text-slate-400 uppercase">
-                Falten a ${st.code} (${pending.length}/${App.drivers.length})
-              </span>
-              <button id="btn-scan-driver-qr" class="text-[11px] font-bold text-amber-400 hover:text-amber-300">
-                📷 Escanejar QR Pilot
-              </button>
-            </div>
-
-            <input id="phone-search" type="text" value="${App.phone.search}" placeholder="🔍 Buscar dorsal o nom..."
-              class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 text-xs text-white focus:outline-none focus:border-sky-400" />
-
-            <div class="grid grid-cols-2 gap-2 flex-1 content-start">
-              ${filtered.length === 0 ? `
-                <div class="col-span-2 rounded-2xl bg-emerald-950/40 border border-emerald-500/30 p-4 text-center">
-                  <div class="text-lg mb-1">🏁</div>
-                  <div class="text-xs font-extrabold text-emerald-300">
-                    ${pending.length === 0 ? `Tots els pilots ja han fet ${st.code}!` : 'Cap resultat'}
-                  </div>
-                  ${pending.length === 0 ? `<div class="text-[11px] text-slate-400 mt-1">Escaneja el QR d'una altra pista per seguir.</div>` : ''}
-                </div>
-              ` : filtered.map(d => {
-                const isC1 = App.phone.selectedC1 === d.id;
-                const isC2 = App.phone.selectedC2 === d.id;
-                const cls = isC1
-                  ? 'bg-sky-600/25 border-sky-400 ring-2 ring-sky-400/30'
-                  : (isC2 ? 'bg-amber-500/25 border-amber-400 ring-2 ring-amber-400/30' : 'bg-slate-900 hover:bg-slate-800 border-slate-800');
-                return `
-                  <button data-pick="${d.id}" class="pick-driver text-left p-2.5 rounded-xl border ${cls} transition active:scale-95">
-                    <div class="flex items-center justify-between">
-                      <span class="font-mono-tech font-black text-xs text-sky-300">#${d.dorsal}</span>
-                      ${isC1 ? '<span class="text-[9px] font-mono-tech font-black px-1.5 rounded bg-sky-500 text-white">C1</span>' : (isC2 ? '<span class="text-[9px] font-mono-tech font-black px-1.5 rounded bg-amber-500 text-slate-950">C2</span>' : `<span class="text-[9px] text-slate-400">${d.cat}</span>`)}
-                    </div>
-                    <div class="text-xs font-extrabold text-white truncate mt-0.5">${d.name}</div>
-                  </button>
-                `;
-              }).join('')}
-            </div>
-          </div>
-        `;
-
-        const b1 = document.getElementById('btn-mode-1c');
-        const b2 = document.getElementById('btn-mode-2c');
-        if (b1) b1.addEventListener('click', () => { App.phone.twoLaneMode = false; App.phone.selectedC2 = null; renderPhone(); });
-        if (b2) b2.addEventListener('click', () => { App.phone.twoLaneMode = true; renderPhone(); });
-        const clr1 = document.getElementById('clr-c1');
-        const clr2 = document.getElementById('clr-c2');
-        if (clr1) clr1.addEventListener('click', () => { App.phone.selectedC1 = null; renderPhone(); });
-        if (clr2) clr2.addEventListener('click', () => { App.phone.selectedC2 = null; renderPhone(); });
-
-        const sNow = document.getElementById('btn-start-now');
-        const sDel = document.getElementById('btn-start-delay');
-        if (sNow) sNow.addEventListener('click', () => startStageRun(st.id, 3));
-        if (sDel) sDel.addEventListener('click', () => startStageRun(st.id, 5));
-
-        const scanDrv = document.getElementById('btn-scan-driver-qr');
-        if (scanDrv) scanDrv.addEventListener('click', openQrScanner);
-
-        const searchInp = document.getElementById('phone-search');
-        if (searchInp) {
-          searchInp.addEventListener('input', (e) => {
-            App.phone.search = e.target.value;
-            renderPhone();
-            const again = document.getElementById('phone-search');
-            if (again) { again.focus(); again.setSelectionRange(again.value.length, again.value.length); }
+      if (drHost) {
+        const pending = getPendingDrivers(App.phone.stageId);
+        const list = pending.length ? pending : App.drivers;
+        drHost.innerHTML = list.map(dr => `
+          <button data-scan-driver="${dr.id}" class="p-2 rounded-xl bg-slate-900 hover:bg-emerald-500/20 border border-slate-700 hover:border-emerald-400 text-left transition">
+            <div class="font-mono-tech font-black text-xs text-emerald-400">#${dr.dorsal} ${escapeHtml(dr.name)}</div>
+            <div class="text-[10px] text-slate-400">${escapeHtml(dr.cat)}</div>
+          </button>
+        `).join('');
+        drHost.querySelectorAll('[data-scan-driver]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            scanDriverQr(Number(btn.dataset.scanDriver));
+            closeQrScanner();
           });
-        }
-
-        screen.querySelectorAll('.pick-driver').forEach(btn => {
-          btn.addEventListener('click', () => assignDriverToPhone(Number(btn.dataset.pick)));
-        });
-        return;
-      }
-
-      // MODE D: SEMÀFOR / CURSA EN DIRECTE / STOP
-      if (box.status === 'countdown' || box.status === 'running' || box.status === 'stopped') {
-        const isCd = box.status === 'countdown';
-        const isStop = box.status === 'stopped';
-
-        const laneCards = [1, 2].filter(n => box.lanes[n]).map(n => {
-          const ln = box.lanes[n];
-          const drv = getDriver(ln.driverId);
-          return `
-            <div class="rounded-2xl bg-slate-900 border ${ln.finished ? 'border-emerald-500/60' : (isStop ? 'border-rose-500/60' : 'border-sky-500/40')} p-3">
-              <div class="flex items-center justify-between text-xs mb-1">
-                <span class="font-extrabold text-white">
-                  <span class="font-mono-tech ${n === 1 ? 'text-sky-400' : 'text-amber-400'}">C${n}</span> · #${drv.dorsal} ${drv.name}
-                </span>
-                <span class="font-mono-tech text-[11px] font-bold ${ln.finished ? 'text-emerald-400' : 'text-slate-300'}">
-                  ${ln.finished ? '🏁 META (FRENAT)' : `VOLTA ${ln.laps}/${ln.targetLaps}`}
-                </span>
-              </div>
-              <div id="live-chrono-${n}" class="text-3xl font-mono-tech font-black text-center ${isStop ? 'text-rose-400' : 'text-white'} my-1.5">
-                ${fmtMs(ln.elapsedMs)}
-              </div>
-              <div class="flex items-center justify-between text-[10px] font-mono-tech text-slate-400">
-                <span>Millor volta: ${ln.bestLapMs ? fmtMs(ln.bestLapMs) : '—'}</span>
-                <span class="${ln.penSec > 0 ? 'text-amber-400 font-bold' : ''}">Penal: +${ln.penSec}s</span>
-              </div>
-              <div class="grid grid-cols-2 gap-1.5 mt-2">
-                <button data-pen-lane="${n}" data-pen-sec="5" class="pen-btn py-1.5 rounded-lg bg-slate-800 hover:bg-amber-500/20 text-amber-300 text-[11px] font-bold transition">+5s Falsa Sortida</button>
-                <button data-pen-lane="${n}" data-pen-sec="10" class="pen-btn py-1.5 rounded-lg bg-slate-800 hover:bg-amber-500/20 text-amber-300 text-[11px] font-bold transition">+10s Toc</button>
-              </div>
-            </div>
-          `;
-        }).join('');
-
-        screen.innerHTML = `
-          ${stageHeaderHtml}
-          <div class="p-3.5 flex-1 flex flex-col justify-between gap-3">
-            ${isCd ? `
-              <div class="rounded-2xl bg-slate-900 border-2 border-amber-500/60 p-5 text-center my-auto">
-                <div class="text-xs font-mono-tech font-black text-amber-400 uppercase mb-3">Semàfor de Sortida · Cotxe Frenat</div>
-                <div class="flex justify-center gap-3 mb-3">
-                  ${[3,2,1].map(i => `<span class="w-8 h-8 rounded-full ${box.countdownVal >= i ? 'bg-rose-500 shadow-[0_0_18px_#f43f5e]' : 'bg-slate-800'}"></span>`).join('')}
-                </div>
-                <div class="text-5xl font-mono-tech font-black text-white">${box.countdownVal}</div>
-              </div>
-            ` : `
-              <div class="space-y-2.5">${laneCards}</div>
-            `}
-
-            <div class="space-y-2">
-              <button id="btn-phone-stop" class="w-full py-5 rounded-2xl ${isStop ? 'bg-emerald-600 hover:bg-emerald-500 shadow-emerald-500/30' : 'bg-rose-600 hover:bg-rose-500 shadow-rose-500/30'} text-white font-black text-base shadow-xl transition active:scale-95">
-                ${isStop ? '▶ REANUDAR CURSA' : (isCd ? '✕ CANCEL·LAR SORTIDA' : '■ STOP / PARAR PISTA')}
-                <div class="text-[10px] font-mono-tech font-semibold opacity-90 mt-0.5">
-                  ${isStop ? 'Torna a donar gas als cotxes' : 'Talla el corrent i frena el cotxe en sec'}
-                </div>
-              </button>
-
-              ${isStop ? `
-                <button id="btn-abort-run" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-rose-300 border border-rose-500/30 text-xs font-bold">
-                  ↺ Anul·lar i repetir passada
-                </button>
-              ` : ''}
-            </div>
-          </div>
-        `;
-
-        const stopBtn = document.getElementById('btn-phone-stop');
-        if (stopBtn) stopBtn.addEventListener('click', () => toggleTrackCall(st.id));
-        const abortBtn = document.getElementById('btn-abort-run');
-        if (abortBtn) abortBtn.addEventListener('click', () => resetStageRun(st.id));
-        screen.querySelectorAll('.pen-btn').forEach(btn => {
-          btn.addEventListener('click', () => addPenalty(st.id, Number(btn.dataset.penLane), Number(btn.dataset.penSec)));
-        });
-        return;
-      }
-
-      // MODE E: META COMPLETADA · CONFIRMAR I PUJAR A LA TV
-      if (box.status === 'finished') {
-        const summaries = [1, 2].filter(n => box.lanes[n]).map(n => {
-          const ln = box.lanes[n];
-          const drv = getDriver(ln.driverId);
-          const finalMs = Math.round(ln.elapsedMs) + ln.penSec * 1000;
-
-          const existing = Object.values(App.results[st.id] || {}).map(r => r.totalMs);
-          existing.push(finalMs);
-          existing.sort((a, b) => a - b);
-          const pos = existing.indexOf(finalMs) + 1;
-
-          return `
-            <div class="rounded-2xl bg-slate-900 border border-emerald-500/50 p-3.5">
-              <div class="flex items-center justify-between mb-2">
-                <div class="text-xs font-black text-white">C${n} · #${drv.dorsal} ${drv.name}</div>
-                <span class="px-2 py-0.5 rounded-md font-mono-tech font-black text-[10px] ${pos === 1 ? 'bg-amber-500 text-slate-950' : 'bg-sky-500/20 text-sky-300'}">
-                  ${pos === 1 ? '🏆 MILLOR ' + st.code : pos + 'è a ' + st.code}
-                </span>
-              </div>
-              <div class="space-y-1 text-xs font-mono-tech">
-                <div class="flex justify-between text-slate-400"><span>Temps crono:</span><span class="text-white">${fmtMs(ln.elapsedMs)}</span></div>
-                <div class="flex justify-between text-slate-400"><span>Penalitzacions:</span><span class="text-amber-300">+${ln.penSec}.000 s</span></div>
-                <div class="border-t border-slate-800 pt-1.5 mt-1.5 flex justify-between text-sm font-black">
-                  <span class="text-emerald-400">FINAL:</span>
-                  <span class="text-emerald-300">${fmtMs(finalMs)}</span>
-                </div>
-              </div>
-              <div class="grid grid-cols-2 gap-1.5 mt-2.5">
-                <button data-pen-lane="${n}" data-pen-sec="5" class="pen-btn py-1.5 rounded-lg bg-slate-800 hover:bg-amber-500/20 text-amber-300 text-[11px] font-bold">+5s Penal.</button>
-                <button data-pen-lane="${n}" data-pen-sec="10" class="pen-btn py-1.5 rounded-lg bg-slate-800 hover:bg-amber-500/20 text-amber-300 text-[11px] font-bold">+10s Penal.</button>
-              </div>
-            </div>
-          `;
-        }).join('');
-
-        screen.innerHTML = `
-          ${stageHeaderHtml}
-          <div class="p-3.5 flex-1 flex flex-col justify-between gap-3">
-            <div>
-              <div class="text-center mb-3">
-                <span class="inline-block px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-mono-tech text-xs font-black">
-                  🏁 META! COTXE FRENAT SOL
-                </span>
-              </div>
-              <div class="space-y-2.5">${summaries}</div>
-            </div>
-
-            <div class="space-y-2">
-              <button id="btn-confirm-upload" class="w-full py-4 rounded-2xl bg-gradient-to-r from-emerald-600 to-emerald-500 hover:from-emerald-500 hover:to-emerald-400 text-white font-black text-sm shadow-xl shadow-emerald-500/25 transition active:scale-95">
-                ✓ CONFIRMAR I PUJAR TEMPS A LA TV
-              </button>
-              <button id="btn-repeat-run" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 text-xs font-bold">
-                ↺ Descartar i Repetir Passada
-              </button>
-            </div>
-          </div>
-        `;
-
-        const confBtn = document.getElementById('btn-confirm-upload');
-        if (confBtn) confBtn.addEventListener('click', () => confirmStageResults(st.id));
-        const repBtn = document.getElementById('btn-repeat-run');
-        if (repBtn) repBtn.addEventListener('click', () => resetStageRun(st.id));
-        screen.querySelectorAll('.pen-btn').forEach(btn => {
-          btn.addEventListener('click', () => addPenalty(st.id, Number(btn.dataset.penLane), Number(btn.dataset.penSec)));
         });
       }
     }
 
-    function checkPin() {
-      if (App.phone.pinBuffer === MARSHAL_PIN) {
-        App.phone.unlocked = true;
-        App.phone.pinError = false;
-        playTone(880, '16n');
-        setTimeout(() => playTone(1174, '16n'), 90);
-        showToast('🔓 Tram desbloquejat · Sessió de comissari activa');
-      } else {
-        App.phone.pinBuffer = '';
-        App.phone.pinError = true;
-        playTone(180, '8n', 'sawtooth');
-      }
-      renderPhone();
-    }
-
-    function assignDriverToPhone(driverId) {
-      const stId = App.phone.stageId;
-      if (App.results[stId] && App.results[stId][driverId]) {
-        showToast('Aquest pilot ja ha fet aquest tram');
-        return;
-      }
-      playTone(620, '32n');
-      if (!App.phone.twoLaneMode) {
-        App.phone.selectedC1 = (App.phone.selectedC1 === driverId) ? null : driverId;
-      } else {
-        if (App.phone.selectedC1 === driverId) App.phone.selectedC1 = null;
-        else if (App.phone.selectedC2 === driverId) App.phone.selectedC2 = null;
-        else if (!App.phone.selectedC1) App.phone.selectedC1 = driverId;
-        else App.phone.selectedC2 = driverId;
-      }
-      renderPhone();
+    function closeQrScanner() {
+      const ov = document.getElementById('phone-qr-overlay');
+      App.phone.qrOpen = false;
+      if (ov) ov.classList.add('hidden');
     }
 
     function scanStageQr(stageId) {
@@ -1691,242 +1144,702 @@
       App.phone.stageId = stageId;
       App.phone.selectedC1 = null;
       App.phone.selectedC2 = null;
-      App.phone.qrOpen = false;
-      closeQrScanner();
       playTone(1046, '32n');
-      const st = getStage(stageId);
-      showToast(`📷 QR escanejat → Obert ${st.code} · ${st.name}`);
       if (window.innerWidth < 1024) setMobileTab('phone');
       renderAll();
+      showToast(`📷 QR escanejat: obert ${getStage(stageId).code} · ${getStage(stageId).name}`);
     }
 
     function scanDriverQr(driverId) {
-      const st = getStage(App.phone.stageId);
-      const box = App.boxes[st.id];
-      closeQrScanner();
+      const dr = getDriver(driverId);
+      if (!dr) return;
+      App.phone.mode = 'stage';
+      if (!App.phone.unlocked) {
+        App.phone.unlocked = true;
+      }
+      const box = getCurrentBox();
       if (box.status !== 'idle') {
-        showToast('Espera que acabi el cotxe actual');
+        showToast('Espera a acabar la màniga actual abans de triar un altre pilot');
         return;
       }
-      App.phone.mode = 'stage';
-      if (!App.phone.unlocked) App.phone.unlocked = true;
-      assignDriverToPhone(driverId);
-      const drv = getDriver(driverId);
-      if (drv) showToast(`📷 Targeta QR llegida: #${drv.dorsal} ${drv.name} a ${st.code}`);
+      if (!App.phone.twoLaneMode || !App.phone.selectedC1 || App.phone.selectedC1 === driverId) {
+        App.phone.selectedC1 = driverId;
+      } else {
+        App.phone.selectedC2 = driverId;
+      }
+      playTone(1175, '32n');
       if (window.innerWidth < 1024) setMobileTab('phone');
+      renderAll();
+      showToast(`📷 Targeta QR llegida: #${dr.dorsal} ${dr.name}`);
     }
 
-    function openQrScanner() {
-      const ov = document.getElementById('phone-qr-overlay');
-      const stGrid = document.getElementById('qr-modal-stages');
-      const drGrid = document.getElementById('qr-modal-drivers');
-      if (!ov || !stGrid || !drGrid) return;
+    // =====================================================================
+    // RENDER DEL MÒBIL DEL COMISSARI + GUIA FÀCIL + CAIXA FÍSICA KRONO
+    // =====================================================================
+    function renderGuideBanner() {
+      const pill = document.getElementById('guide-step-pill');
+      const txt = document.getElementById('guide-step-text');
+      if (!pill || !txt) return;
 
-      stGrid.innerHTML = getActiveStages().map(st => `
-        <button data-scan-st="${st.id}" class="py-2 rounded-xl bg-slate-900 hover:bg-sky-600 border border-slate-700 font-mono-tech font-black text-xs text-white transition">
-          ${st.code}
-        </button>
-      `).join('');
+      const box = getCurrentBox();
+      if (App.phone.mode === 'live') {
+        pill.textContent = 'MODE PÚBLIC';
+        txt.innerHTML = 'Estàs veient el <strong>QR públic de temps</strong> (només lectura). Toca el botó superior del mòbil per tornar al control del comissari.';
+        return;
+      }
+      if (!App.phone.unlocked) {
+        pill.textContent = 'PAS 1/4';
+        txt.innerHTML = 'El mòbil ha escanejat el <strong>QR del Tram ' + App.phone.stageId + '</strong>. Toca <strong>Posar PIN (4580)</strong> per desbloquejar-lo com a comissari.';
+      } else if (box.status === 'idle') {
+        pill.textContent = 'PAS 2/4';
+        txt.innerHTML = 'Toca un <strong>pilot pendent</strong> de la llista (no cal escriure cap nom) i prem el botó verd <strong>Donar Sortida</strong>.';
+      } else if (box.status === 'countdown' || box.status === 'running' || box.status === 'paused') {
+        pill.textContent = 'PAS 3/4';
+        txt.innerHTML = 'El cotxe corre controlat per la <strong>Caixa Krono</strong>! Prova el botó vermell gegant <strong>STOP</strong> o espera que completi les 3 voltes.';
+      } else {
+        pill.textContent = 'PAS 4/4';
+        txt.innerHTML = 'Meta completada i cotxe frenat sol! Toca <strong>Confirmar i Pujar Temps</strong> i mira com s’il·lumina en verd la TV de la dreta.';
+      }
+    }
 
-      const pending = getPendingDrivers(App.phone.stageId);
-      drGrid.innerHTML = pending.length === 0
-        ? `<div class="col-span-2 text-center text-xs text-slate-400 py-3">Tots ja han passat aquest tram</div>`
-        : pending.map(d => `
-          <button data-scan-dr="${d.id}" class="p-2 rounded-xl bg-slate-900 hover:bg-amber-500/20 border border-slate-700 text-left transition">
-            <div class="font-mono-tech font-black text-[11px] text-amber-300">QR #${d.dorsal}</div>
-            <div class="text-xs font-bold text-white truncate">${d.name}</div>
-          </button>
+    function renderEspBox() {
+      const badge = document.getElementById('esp-relay-badge');
+      const b1 = document.getElementById('btn-sim-ds-c1');
+      const b2 = document.getElementById('btn-sim-ds-c2');
+      const box = getCurrentBox();
+      if (!box) return;
+
+      if (badge) {
+        badge.textContent = box.relayOn ? 'RELÉS: CORRENT ON' : 'RELÉS: FRENAT (NC)';
+        badge.className = box.relayOn
+          ? 'text-[10px] font-mono-tech font-bold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
+          : 'text-[10px] font-mono-tech font-bold px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/30';
+      }
+      if (b1) b1.disabled = !(box.status === 'running' && box.lanes[1].driverId && !box.lanes[1].finished);
+      if (b2) b2.disabled = !(box.status === 'running' && box.lanes[2].driverId && !box.lanes[2].finished);
+    }
+
+    function renderPhone() {
+      const screen = document.getElementById('phone-screen');
+      const urlEl = document.getElementById('phone-url');
+      if (!screen) return;
+
+      const st = getStage(App.phone.stageId);
+      const box = getCurrentBox();
+
+      if (urlEl) {
+        urlEl.textContent = App.phone.mode === 'live'
+          ? 'http://krono.local/live'
+          : `http://krono.local/t${st.id}`;
+      }
+
+      // 1) MODE QR PÚBLIC (SOLS LECTURA)
+      if (App.phone.mode === 'live') {
+        const standings = computeStandings('ALL');
+        screen.innerHTML = `
+          <div class="p-3.5 flex flex-col gap-3 flex-1">
+            <div class="rounded-2xl bg-emerald-500/15 border border-emerald-500/40 p-3 flex items-center justify-between">
+              <div>
+                <div class="text-[10px] font-mono-tech font-black text-emerald-400 uppercase">QR Públic · Només Lectura</div>
+                <div class="text-sm font-black text-white">Temps en Directe del Club</div>
+              </div>
+              <button id="btn-back-marshal" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-white border border-slate-700">
+                ← Comissari
+              </button>
+            </div>
+            <div class="space-y-1.5 flex-1">
+              ${standings.map((row, i) => `
+                <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 text-xs">
+                  <div class="flex items-center gap-2">
+                    <span class="font-mono-tech font-black w-5 ${i === 0 ? 'text-amber-400' : 'text-slate-400'}">${i + 1}º</span>
+                    <div>
+                      <div class="font-bold text-white">#${row.driver.dorsal} ${escapeHtml(row.driver.name)}</div>
+                      <div class="text-[10px] text-slate-400">${escapeHtml(row.driver.cat)} · ${row.stagesDone}/${App.numStages} trams</div>
+                    </div>
+                  </div>
+                  <div class="text-right font-mono-tech">
+                    <div class="font-black text-emerald-400">${formatMs(row.totalMs)}</div>
+                    <div class="text-[10px] text-slate-400">${i === 0 ? 'LÍDER' : '+' + formatMs(row.gapMs)}</div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+        const backBtn = document.getElementById('btn-back-marshal');
+        if (backBtn) backBtn.addEventListener('click', () => { App.phone.mode = 'stage'; renderAll(); });
+        return;
+      }
+
+      // 2) PANTALLA DE PIN DE COMISSARI (BLOQUEJADA)
+      if (!App.phone.unlocked) {
+        const dots = [0, 1, 2, 3].map(i => `
+          <div class="w-10 h-11 rounded-xl border-2 flex items-center justify-center font-mono-tech font-black text-lg ${
+            App.phone.pinError
+              ? 'border-rose-500 bg-rose-500/15 text-rose-300'
+              : (i < App.phone.pinBuffer.length ? 'border-amber-400 bg-amber-500/15 text-amber-300' : 'border-slate-700 bg-slate-900 text-slate-600')
+          }">
+            ${i < App.phone.pinBuffer.length ? '●' : ''}
+          </div>
         `).join('');
 
-      stGrid.querySelectorAll('[data-scan-st]').forEach(b => b.addEventListener('click', () => scanStageQr(Number(b.dataset.scanSt))));
-      drGrid.querySelectorAll('[data-scan-dr]').forEach(b => b.addEventListener('click', () => scanDriverQr(Number(b.dataset.scanDr))));
+        screen.innerHTML = `
+          <div class="p-4 flex flex-col justify-between flex-1 gap-3">
+            <div>
+              <div class="rounded-2xl bg-slate-900 border border-slate-800 p-3 flex items-center justify-between mb-3">
+                <div>
+                  <div class="text-[10px] font-mono-tech font-black uppercase" style="color:${st.color}">ADHESIU QR · ${st.code}</div>
+                  <div class="text-base font-black text-white">${escapeHtml(st.name)}</div>
+                </div>
+                <span class="px-2 py-1 rounded-lg bg-amber-500/15 text-amber-300 border border-amber-400/30 text-[10px] font-mono-tech font-bold">🔒 BLOQUEJAT</span>
+              </div>
 
-      ov.classList.remove('hidden');
-    }
+              <div class="text-center mb-3">
+                <div class="text-xs font-extrabold text-slate-200">Introdueix el PIN de Comissari (4580)</div>
+                <div class="text-[11px] text-slate-400 mt-0.5">Així ningú pot tocar la pista per error</div>
+                <div class="flex justify-center gap-2.5 mt-3">${dots}</div>
+                ${App.phone.pinError ? '<div class="text-[11px] font-bold text-rose-400 mt-2">PIN incorrecte · Prova 4580</div>' : ''}
+              </div>
 
-    function closeQrScanner() {
-      const ov = document.getElementById('phone-qr-overlay');
-      if (ov) ov.classList.add('hidden');
-    }
+              <button id="btn-autofill-pin" class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs shadow-lg shadow-amber-500/20 transition mb-3">
+                ⚡ Posar PIN Comissari (4580)
+              </button>
 
-    // =====================================================================
-    // RENDERITZAT DEL COSTAT DEL CLUB (TV + MONITOR + QRS + PC)
-    // =====================================================================
-    function renderClubPanels() {
-      const stages = getActiveStages();
+              <div class="grid grid-cols-3 gap-2">
+                ${['1','2','3','4','5','6','7','8','9','C','0','⌫'].map(k => `
+                  <button data-pin-key="${k}" class="py-3 rounded-xl bg-slate-900 hover:bg-slate-800 active:scale-95 border border-slate-800 font-mono-tech font-black text-base text-white transition">
+                    ${k}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        `;
 
-      const monGrid = document.getElementById('stages-monitor-grid');
-      if (monGrid) {
-        monGrid.innerHTML = stages.map(st => {
-          const b = App.boxes[st.id];
-          const doneCount = Object.keys(App.results[st.id] || {}).length;
-          const isCurrent = App.phone.stageId === st.id && App.phone.mode === 'stage';
-          let badge = '<span class="text-slate-400">LLIURE</span>';
-          let info = `${doneCount}/${App.drivers.length} pilots`;
+        const autoBtn = document.getElementById('btn-autofill-pin');
+        if (autoBtn) {
+          autoBtn.addEventListener('click', () => {
+            App.phone.pinBuffer = MARSHAL_PIN;
+            App.phone.pinError = false;
+            App.phone.unlocked = true;
+            playTone(1046, '16n');
+            renderAll();
+            showToast(`🔓 ${st.code} desbloquejat per al comissari!`);
+          });
+        }
 
-          if (b.status === 'running') {
-            const d1 = b.lanes[1] ? getDriver(b.lanes[1].driverId) : null;
-            badge = '<span class="text-emerald-400 animate-pulse">● A PISTA</span>';
-            info = `${d1 ? '#' + d1.dorsal + ' ' + d1.name : ''} · <span id="mon-time-${st.id}" class="text-white font-bold">${fmtMs(b.lanes[1] ? b.lanes[1].elapsedMs : 0)}</span>`;
-          } else if (b.status === 'stopped') {
-            badge = '<span class="text-rose-400">■ STOP</span>';
-          } else if (b.status === 'finished') {
-            badge = '<span class="text-amber-300">🏁 CONFIRMAR</span>';
-          } else if (doneCount === App.drivers.length) {
-            badge = '<span class="text-sky-400">✓ COMPLET</span>';
+        screen.querySelectorAll('[data-pin-key]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const k = btn.dataset.pinKey;
+            playTone(660, '32n');
+            if (k === 'C') {
+              App.phone.pinBuffer = '';
+              App.phone.pinError = false;
+            } else if (k === '⌫') {
+              App.phone.pinBuffer = App.phone.pinBuffer.slice(0, -1);
+              App.phone.pinError = false;
+            } else if (App.phone.pinBuffer.length < 4) {
+              App.phone.pinBuffer += k;
+              App.phone.pinError = false;
+              if (App.phone.pinBuffer.length === 4) {
+                if (App.phone.pinBuffer === MARSHAL_PIN) {
+                  App.phone.unlocked = true;
+                  playTone(1046, '16n');
+                  showToast(`🔓 ${st.code} desbloquejat!`);
+                } else {
+                  App.phone.pinError = true;
+                  App.phone.pinBuffer = '';
+                  playTone(220, '8n');
+                }
+              }
+            }
+            renderAll();
+          });
+        });
+        return;
+      }
+
+      // 3) PANTALLA DE SEMÀFOR (3 - 2 - 1)
+      if (box.status === 'countdown') {
+        const d1 = getDriver(box.lanes[1].driverId);
+        const d2 = getDriver(box.lanes[2].driverId);
+        screen.innerHTML = `
+          <div class="p-4 flex flex-col items-center justify-center flex-1 text-center gap-4">
+            <div class="text-xs font-mono-tech font-bold text-amber-400 uppercase">${st.code} · PREPARATS A GRAELLA</div>
+            <div class="flex gap-3 p-4 rounded-3xl bg-slate-900 border-2 border-slate-700">
+              ${[3, 2, 1].map(n => `
+                <div class="w-14 h-14 rounded-full border-2 ${
+                  box.countdownVal <= n
+                    ? 'bg-rose-500 border-rose-300 shadow-[0_0_24px_#f43f5e]'
+                    : 'bg-slate-950 border-slate-800'
+                }"></div>
+              `).join('')}
+            </div>
+            <div class="text-6xl font-mono-tech font-black text-white">${box.countdownVal}</div>
+            <div class="text-xs text-slate-300 font-bold">
+              C1: #${d1 ? d1.dorsal + ' ' + escapeHtml(d1.name) : '—'}
+              ${d2 ? `<br/>C2: #${d2.dorsal} ${escapeHtml(d2.name)}` : ''}
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      // 4) PANTALLA DE CURSA EN VIU (RUNNING / PAUSED)
+      if (box.status === 'running' || box.status === 'paused') {
+        const paused = box.status === 'paused';
+        const activeLanes = [1, 2].filter(ln => box.lanes[ln].driverId);
+
+        screen.innerHTML = `
+          <div class="p-3.5 flex flex-col justify-between flex-1 gap-3">
+            <div class="space-y-2.5">
+              <div class="rounded-2xl ${paused ? 'bg-rose-500/20 border-rose-500/50' : 'bg-emerald-500/15 border-emerald-500/40'} border p-2.5 flex items-center justify-between">
+                <div>
+                  <div class="text-[10px] font-mono-tech font-black uppercase ${paused ? 'text-rose-300' : 'text-emerald-300'}">
+                    ${st.code} · ${paused ? 'PISTA ATURADA (FRENO NC)' : 'CURSA EN MARXA'}
+                  </div>
+                  <div class="text-xs font-bold text-white">${escapeHtml(st.name)} · ${st.laps} Voltes</div>
+                </div>
+                <span class="px-2 py-0.5 rounded-lg bg-slate-950 font-mono-tech text-[11px] font-black text-amber-400">14.8V</span>
+              </div>
+
+              ${activeLanes.map(ln => {
+                const lane = box.lanes[ln];
+                const dr = getDriver(lane.driverId);
+                return `
+                  <div class="rounded-2xl bg-slate-900 border ${lane.finished ? 'border-emerald-500/60' : 'border-slate-700'} p-3">
+                    <div class="flex items-center justify-between mb-1">
+                      <span class="text-xs font-black ${ln === 1 ? 'text-sky-400' : 'text-amber-400'}">
+                        CARRIL ${ln} · #${dr ? dr.dorsal + ' ' + escapeHtml(dr.name) : ''}
+                      </span>
+                      <span class="px-2 py-0.5 rounded bg-slate-950 font-mono-tech text-[10px] font-bold text-white">
+                        ${lane.finished ? 'META ✓' : `VOLTA ${Math.min(lane.laps + 1, lane.targetLaps)} / ${lane.targetLaps}`}
+                      </span>
+                    </div>
+                    <div id="live-timer-c${ln}" class="text-3xl font-mono-tech font-black text-white text-center my-1.5">
+                      ${formatMs(lane.elapsedMs)}
+                    </div>
+                    <div class="flex items-center justify-between text-[11px] text-slate-400">
+                      <span>Millor: <strong class="text-emerald-300 font-mono-tech">${lane.bestLapMs ? formatMs(lane.bestLapMs) : '—'}</strong></span>
+                      <span>Penal: <strong class="text-amber-300 font-mono-tech">+${lane.penaltySec}s</strong></span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-1.5 mt-2">
+                      <button data-pen-lane="${ln}" data-pen-val="5" class="py-1.5 rounded-lg bg-slate-800 hover:bg-amber-500/25 text-amber-300 text-[11px] font-extrabold border border-slate-700 transition">+5s Falsa Sortida</button>
+                      <button data-pen-lane="${ln}" data-pen-val="10" class="py-1.5 rounded-lg bg-slate-800 hover:bg-rose-500/25 text-rose-300 text-[11px] font-extrabold border border-slate-700 transition">+10s Toc / Ajuda</button>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+
+            <div class="space-y-2">
+              <button id="btn-phone-stop" class="w-full py-5 rounded-2xl ${
+                paused
+                  ? 'bg-emerald-600 hover:bg-emerald-500 shadow-emerald-500/30'
+                  : 'bg-rose-600 hover:bg-rose-500 shadow-rose-500/35'
+              } text-white font-black text-base shadow-xl active:scale-95 transition">
+                ${paused ? '▶ REANUDAR CURSA' : '■ STOP / TRACK CALL'}
+                <div class="text-[10px] font-mono-tech font-bold opacity-85 mt-0.5">
+                  ${paused ? 'Torna a donar corrent als relés' : 'Talla corrent i frena el cotxe en sec'}
+                </div>
+              </button>
+            </div>
+          </div>
+        `;
+
+        const stopBtn = document.getElementById('btn-phone-stop');
+        if (stopBtn) stopBtn.addEventListener('click', () => toggleStageStop(st.id));
+        screen.querySelectorAll('[data-pen-lane]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            addPenalty(st.id, Number(btn.dataset.penLane), Number(btn.dataset.penVal));
+          });
+        });
+        return;
+      }
+
+      // 5) PANTALLA DE META COMPLETADA I CONFIRMACIÓ
+      if (box.status === 'finished') {
+        const activeLanes = [1, 2].filter(ln => box.lanes[ln].driverId);
+        screen.innerHTML = `
+          <div class="p-3.5 flex flex-col justify-between flex-1 gap-3">
+            <div class="space-y-2.5">
+              <div class="rounded-2xl bg-emerald-500/20 border border-emerald-400/50 p-3 text-center">
+                <div class="text-[10px] font-mono-tech font-black text-emerald-300 uppercase">🏁 ${st.code} · META COMPLETADA</div>
+                <div class="text-sm font-black text-white mt-0.5">La Caixa Krono ha frenat sola!</div>
+              </div>
+
+              ${activeLanes.map(ln => {
+                const lane = box.lanes[ln];
+                const dr = getDriver(lane.driverId);
+                const finalMs = Math.round(lane.elapsedMs) + lane.penaltySec * 1000;
+                return `
+                  <div class="rounded-2xl bg-slate-900 border border-slate-700 p-3 space-y-2">
+                    <div class="flex items-center justify-between">
+                      <span class="text-xs font-black text-white">C${ln} · #${dr ? dr.dorsal + ' ' + escapeHtml(dr.name) : ''}</span>
+                      <span class="text-[10px] font-mono-tech px-2 py-0.5 rounded bg-slate-800 text-sky-300">${dr ? escapeHtml(dr.cat) : ''}</span>
+                    </div>
+                    <div class="flex justify-between text-xs text-slate-400">
+                      <span>Crono real:</span>
+                      <span class="font-mono-tech font-bold text-slate-200">${formatMs(lane.elapsedMs)}</span>
+                    </div>
+                    <div class="flex justify-between text-xs text-slate-400">
+                      <span>Penalitzacions:</span>
+                      <span class="font-mono-tech font-bold text-amber-300">+${lane.penaltySec}.000s</span>
+                    </div>
+                    <div class="pt-2 border-t border-slate-800 flex justify-between items-baseline">
+                      <span class="text-xs font-black text-emerald-400">TEMPS FINAL:</span>
+                      <span class="text-xl font-mono-tech font-black text-emerald-400">${formatMs(finalMs)}</span>
+                    </div>
+                    <div class="flex gap-1.5">
+                      <button data-fin-pen="${ln}" data-val="5" class="flex-1 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 text-[11px] font-bold">+5s</button>
+                      <button data-fin-pen="${ln}" data-val="10" class="flex-1 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-rose-300 text-[11px] font-bold">+10s</button>
+                      <button data-fin-pen="${ln}" data-val="-999" class="flex-1 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px] font-bold">0s</button>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+
+            <div class="space-y-2">
+              <button id="btn-phone-confirm" class="w-full py-4 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-sm shadow-xl shadow-emerald-600/30 active:scale-95 transition">
+                ✓ CONFIRMAR I PUJAR TEMPS A LA TV
+              </button>
+              <button id="btn-phone-repeat" class="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold transition">
+                ↺ Descartar i Repetir Màniga
+              </button>
+            </div>
+          </div>
+        `;
+
+        const confBtn = document.getElementById('btn-phone-confirm');
+        const repBtn = document.getElementById('btn-phone-repeat');
+        if (confBtn) confBtn.addEventListener('click', () => confirmStageResults(st.id));
+        if (repBtn) repBtn.addEventListener('click', () => resetStageBox(st.id));
+        screen.querySelectorAll('[data-fin-pen]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            addPenalty(st.id, Number(btn.dataset.finPen), Number(btn.dataset.val));
+          });
+        });
+        return;
+      }
+
+      // 6) PANTALLA DE SELECCIÓ DE PILOT PENDENT (IDLE)
+      const pending = getPendingDrivers(st.id);
+      const q = (App.phone.search || '').trim().toLowerCase();
+      const filtered = pending.filter(d => !q || d.name.toLowerCase().includes(q) || d.dorsal.includes(q));
+      const d1 = getDriver(App.phone.selectedC1);
+      const d2 = getDriver(App.phone.selectedC2);
+      const canStart = Boolean(d1);
+
+      screen.innerHTML = `
+        <div class="p-3.5 flex flex-col justify-between flex-1 gap-3">
+          <div class="space-y-2.5">
+            <!-- Capçalera del tram -->
+            <div class="rounded-2xl bg-slate-900 border border-slate-800 p-2.5 flex items-center justify-between">
+              <div>
+                <div class="text-[10px] font-mono-tech font-black uppercase" style="color:${st.color}">${st.code} · COMISSARI ACTIU</div>
+                <div class="text-sm font-black text-white">${escapeHtml(st.name)}</div>
+              </div>
+              <button id="btn-toggle-lanes" class="px-2.5 py-1.5 rounded-xl text-[10px] font-mono-tech font-black border transition ${
+                App.phone.twoLaneMode
+                  ? 'bg-sky-500/20 text-sky-300 border-sky-400/50'
+                  : 'bg-slate-800 text-slate-300 border-slate-700'
+              }">
+                ${App.phone.twoLaneMode ? '2 Pilots (C1+C2)' : '1 Pilot (C1)'}
+              </button>
+            </div>
+
+            <!-- Carrils seleccionats -->
+            <div class="grid ${App.phone.twoLaneMode ? 'grid-cols-2' : 'grid-cols-1'} gap-2">
+              <div class="rounded-xl bg-slate-900/90 border ${d1 ? 'border-sky-400/60' : 'border-slate-800'} p-2">
+                <div class="text-[9px] font-mono-tech font-bold text-sky-400 uppercase">Carril 1</div>
+                <div class="text-xs font-black text-white truncate mt-0.5">
+                  ${d1 ? `#${d1.dorsal} ${escapeHtml(d1.name)}` : 'Toca un pilot a sota...'}
+                </div>
+              </div>
+              ${App.phone.twoLaneMode ? `
+                <div class="rounded-xl bg-slate-900/90 border ${d2 ? 'border-amber-400/60' : 'border-slate-800'} p-2">
+                  <div class="text-[9px] font-mono-tech font-bold text-amber-400 uppercase">Carril 2</div>
+                  <div class="text-xs font-black text-white truncate mt-0.5">
+                    ${d2 ? `#${d2.dorsal} ${escapeHtml(d2.name)}` : 'Opcional...'}
+                  </div>
+                </div>
+              ` : ''}
+            </div>
+
+            <!-- Llista intel·ligent només de pilots pendents -->
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="text-[10px] font-mono-tech font-bold text-slate-400 uppercase">
+                  Falten per passar ${st.code} (${pending.length}/${App.drivers.length})
+                </span>
+              </div>
+              <input id="inp-phone-search" type="text" value="${escapeHtml(App.phone.search)}" placeholder="🔍 Buscar dorsal o nom..."
+                class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 text-xs text-white focus:outline-none focus:border-sky-400 mb-2" />
+
+              ${filtered.length === 0 ? `
+                <div class="rounded-xl bg-emerald-500/10 border border-emerald-500/30 p-3 text-center text-xs text-emerald-300 font-bold">
+                  🎉 Tots els pilots ja han fet el ${st.code}! Canvia de tram o apunta un pilot nou al PC.
+                </div>
+              ` : `
+                <div class="grid grid-cols-2 gap-1.5 max-h-[240px] overflow-y-auto custom-scroll pr-0.5">
+                  ${filtered.map(dr => {
+                    const isC1 = App.phone.selectedC1 === dr.id;
+                    const isC2 = App.phone.selectedC2 === dr.id;
+                    const cls = isC1
+                      ? 'bg-sky-600/25 border-sky-400 text-white'
+                      : isC2
+                        ? 'bg-amber-500/25 border-amber-400 text-white'
+                        : 'bg-slate-900 hover:bg-slate-800 border-slate-800 text-slate-200';
+                    return `
+                      <button data-pick-driver="${dr.id}" class="p-2.5 rounded-xl border text-left transition active:scale-95 ${cls}">
+                        <div class="flex items-center justify-between gap-1">
+                          <span class="font-mono-tech font-black text-xs">#${dr.dorsal} ${escapeHtml(dr.name)}</span>
+                          ${isC1 ? '<span class="text-[9px] font-mono-tech font-black px-1 rounded bg-sky-500 text-slate-950">C1</span>' : ''}
+                          ${isC2 ? '<span class="text-[9px] font-mono-tech font-black px-1 rounded bg-amber-400 text-slate-950">C2</span>' : ''}
+                        </div>
+                        <div class="text-[10px] text-slate-400 mt-0.5">${escapeHtml(dr.cat)}</div>
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+              `}
+            </div>
+          </div>
+
+          <button id="btn-phone-start" ${canStart ? '' : 'disabled'} class="w-full py-4 rounded-2xl bg-emerald-600 hover:bg-emerald-500 disabled:bg-slate-800 disabled:text-slate-500 text-white font-black text-sm shadow-lg transition active:scale-95">
+            ▶ DONAR SORTIDA (SEMÀFOR 3-2-1)
+          </button>
+        </div>
+      `;
+
+      const laneBtn = document.getElementById('btn-toggle-lanes');
+      if (laneBtn) {
+        laneBtn.addEventListener('click', () => {
+          App.phone.twoLaneMode = !App.phone.twoLaneMode;
+          if (!App.phone.twoLaneMode) App.phone.selectedC2 = null;
+          renderAll();
+        });
+      }
+
+      const srch = document.getElementById('inp-phone-search');
+      if (srch) {
+        srch.addEventListener('input', (e) => {
+          App.phone.search = e.target.value;
+          const pos = srch.selectionStart;
+          renderPhone();
+          const next = document.getElementById('inp-phone-search');
+          if (next) { next.focus(); next.setSelectionRange(pos, pos); }
+        });
+      }
+
+      screen.querySelectorAll('[data-pick-driver]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = Number(btn.dataset.pickDriver);
+          playTone(740, '32n');
+          if (!App.phone.twoLaneMode) {
+            App.phone.selectedC1 = App.phone.selectedC1 === id ? null : id;
+          } else {
+            if (App.phone.selectedC1 === id) App.phone.selectedC1 = null;
+            else if (App.phone.selectedC2 === id) App.phone.selectedC2 = null;
+            else if (!App.phone.selectedC1) App.phone.selectedC1 = id;
+            else App.phone.selectedC2 = id;
           }
+          renderAll();
+        });
+      });
+
+      const startBtn = document.getElementById('btn-phone-start');
+      if (startBtn) {
+        startBtn.addEventListener('click', () => {
+          if (!App.phone.selectedC1) return;
+          startStageRun(st.id, App.phone.selectedC1, App.phone.twoLaneMode ? App.phone.selectedC2 : null);
+        });
+      }
+    }
+
+    // =====================================================================
+    // RENDER DEL COSTAT DEL CLUB: TV, ADHESIUS QR I PC INSCRIPCIONS
+    // =====================================================================
+    function computeStandings(catFilter) {
+      const stages = STAGE_CATALOG.slice(0, App.numStages);
+      const list = App.drivers
+        .filter(d => catFilter === 'ALL' || d.cat === catFilter)
+        .map(d => {
+          let totalMs = 0;
+          let stagesDone = 0;
+          const byStage = {};
+          stages.forEach(st => {
+            const rec = App.results[d.id] && App.results[d.id][st.id];
+            if (rec) {
+              byStage[st.id] = rec.totalMs;
+              totalMs += rec.totalMs;
+              stagesDone += 1;
+            }
+          });
+          return { driver: d, totalMs, stagesDone, byStage, gapMs: 0 };
+        });
+
+      list.sort((a, b) => {
+        if (b.stagesDone !== a.stagesDone) return b.stagesDone - a.stagesDone;
+        return a.totalMs - b.totalMs;
+      });
+
+      const leader = list[0];
+      list.forEach((row, idx) => {
+        row.gapMs = (idx === 0 || !leader || row.stagesDone !== leader.stagesDone)
+          ? 0
+          : Math.max(0, row.totalMs - leader.totalMs);
+      });
+      return list;
+    }
+
+    function renderTV() {
+      const monitor = document.getElementById('stages-monitor-grid');
+      const head = document.getElementById('tv-table-head');
+      const body = document.getElementById('tv-table-body');
+      const stages = STAGE_CATALOG.slice(0, App.numStages);
+
+      if (monitor) {
+        monitor.innerHTML = stages.map(st => {
+          const box = App.boxes[st.id];
+          const active = App.phone.stageId === st.id;
+          const pendingCount = getPendingDrivers(st.id).length;
+          const running = box.status === 'running' || box.status === 'countdown';
+          const paused = box.status === 'paused';
+          const finished = box.status === 'finished';
+          const d1 = getDriver(box.lanes[1].driverId);
+          const statusLabel = running
+            ? `CORRENT #${d1 ? d1.dorsal : ''}`
+            : paused
+              ? 'STOP FRENAT'
+              : finished
+                ? 'ESPERANT OK'
+                : `${App.drivers.length - pendingCount}/${App.drivers.length} FETS`;
 
           return `
-            <button data-mon-st="${st.id}" class="text-left rounded-xl p-2.5 bg-slate-950/90 border ${isCurrent ? 'border-amber-400 ring-2 ring-amber-400/25' : 'border-slate-800 hover:border-sky-500/60'} transition">
-              <div class="flex items-center justify-between mb-1">
-                <span class="px-1.5 py-0.5 rounded font-mono-tech font-black text-[10px] text-slate-950" style="background:${st.color}">${st.code}</span>
-                <span class="text-[10px] font-mono-tech font-bold">${badge}</span>
+            <button data-open-stage="${st.id}" class="text-left p-2.5 rounded-xl border transition ${
+              active
+                ? 'bg-sky-500/15 border-sky-400 ring-2 ring-sky-400/30'
+                : 'bg-slate-900/90 hover:bg-slate-800 border-slate-800'
+            }">
+              <div class="flex items-center justify-between gap-1 mb-1">
+                <span class="font-mono-tech font-black text-xs" style="color:${st.color}">${st.code}</span>
+                <span class="text-[9px] font-mono-tech font-bold px-1.5 py-0.5 rounded ${
+                  running ? 'bg-emerald-500/20 text-emerald-300' : paused ? 'bg-rose-500/20 text-rose-300' : 'bg-slate-800 text-slate-300'
+                }">${statusLabel}</span>
               </div>
-              <div class="text-xs font-extrabold text-white truncate">${st.name}</div>
-              <div class="text-[10px] font-mono-tech text-slate-400 mt-0.5 truncate">${info}</div>
+              <div class="text-xs font-bold text-white truncate">${escapeHtml(st.name)}</div>
+              <div class="text-[10px] text-slate-400 mt-0.5">Pendents: ${pendingCount}</div>
             </button>
           `;
         }).join('');
 
-        monGrid.querySelectorAll('[data-mon-st]').forEach(btn => {
-          btn.addEventListener('click', () => scanStageQr(Number(btn.dataset.monSt)));
+        monitor.querySelectorAll('[data-open-stage]').forEach(btn => {
+          btn.addEventListener('click', () => scanStageQr(Number(btn.dataset.openStage)));
         });
       }
 
-      const thead = document.getElementById('tv-table-head');
-      const tbody = document.getElementById('tv-table-body');
-      if (thead && tbody) {
-        thead.innerHTML = `
+      if (head) {
+        head.innerHTML = `
           <th class="py-2 pr-2">Pos</th>
-          <th class="py-2 pr-3">Pilot</th>
-          ${stages.map(s => `<th class="py-2 px-2 text-right">${s.code}</th>`).join('')}
-          <th class="py-2 pl-3 text-right">TOTAL</th>
-          <th class="py-2 pl-3 text-right">DIF.</th>
+          <th class="py-2 pr-2">Pilot</th>
+          <th class="py-2 pr-2">Cat.</th>
+          ${stages.map(st => `<th class="py-2 px-1.5 text-right" style="color:${st.color}">${st.code}</th>`).join('')}
+          <th class="py-2 pl-2 text-right text-emerald-400">Total</th>
+          <th class="py-2 pl-2 text-right">Dif.</th>
         `;
+      }
 
-        const rows = computeGeneralStandings();
-        const leaderMs = rows.length ? rows[0].totalMs : 0;
-        const leaderStages = rows.length ? rows[0].stagesDone : 0;
-
-        const stageBest = {};
-        stages.forEach(s => {
-          const vals = Object.values(App.results[s.id] || {}).map(r => r.totalMs);
-          if (vals.length) stageBest[s.id] = Math.min(...vals);
-        });
-
-        tbody.innerHTML = rows.map((r, idx) => {
-          const isFlash = App.lastUpdatedDriverId === r.driver.id;
-          const diffTxt = idx === 0
-            ? '<span class="text-amber-400 font-black">LÍDER</span>'
-            : (r.stagesDone === leaderStages
-                ? `<span class="text-rose-300">+${fmtMs(r.totalMs - leaderMs)}</span>`
-                : `<span class="text-slate-500">${r.stagesDone}/${stages.length} tr.</span>`);
-
+      if (body) {
+        const rows = computeStandings(App.catFilter);
+        body.innerHTML = rows.map((row, idx) => {
+          const flash = App.lastUpdatedDriverId === row.driver.id ? 'row-flash' : '';
           return `
-            <tr class="${isFlash ? 'row-flash' : ''} hover:bg-slate-900/60 transition">
-              <td class="py-2.5 pr-2">
-                <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg font-mono-tech font-black text-xs ${idx === 0 ? 'bg-amber-500 text-slate-950' : (idx === 1 ? 'bg-slate-300 text-slate-950' : (idx === 2 ? 'bg-amber-700 text-white' : 'bg-slate-800 text-slate-300'))}">
-                  ${idx + 1}
-                </span>
+            <tr class="${flash} hover:bg-slate-900/60 transition">
+              <td class="py-2.5 pr-2 font-mono-tech font-black ${idx === 0 ? 'text-amber-400' : 'text-slate-400'}">${idx + 1}º</td>
+              <td class="py-2.5 pr-2 font-bold text-white whitespace-nowrap">
+                <span class="font-mono-tech text-sky-400 mr-1">#${row.driver.dorsal}</span>${escapeHtml(row.driver.name)}
               </td>
-              <td class="py-2.5 pr-3 whitespace-nowrap">
-                <div class="font-extrabold text-white text-xs">#${r.driver.dorsal} ${r.driver.name}</div>
-                <div class="text-[10px] text-slate-400">${r.driver.cat}</div>
-              </td>
-              ${stages.map(s => {
-                const res = r.perStage[s.id];
-                if (!res) return `<td class="py-2.5 px-2 text-right font-mono-tech text-slate-600">—</td>`;
-                const isScratch = stageBest[s.id] === res.totalMs;
-                return `<td class="py-2.5 px-2 text-right font-mono-tech whitespace-nowrap ${isScratch ? 'text-amber-300 font-black' : 'text-slate-300'}">${(res.totalMs / 1000).toFixed(3)}${res.penSec > 0 ? `<span class="text-[9px] text-rose-400 ml-0.5">*</span>` : ''}</td>`;
+              <td class="py-2.5 pr-2 text-[11px] text-slate-400 whitespace-nowrap">${escapeHtml(row.driver.cat)}</td>
+              ${stages.map(st => {
+                const v = row.byStage[st.id];
+                return `<td class="py-2.5 px-1.5 text-right font-mono-tech text-[11px] ${v ? 'text-slate-200' : 'text-slate-600'}">${v ? formatMs(v) : '—'}</td>`;
               }).join('')}
-              <td class="py-2.5 pl-3 text-right font-mono-tech font-black text-emerald-400 whitespace-nowrap">${fmtMs(r.totalMs)}</td>
-              <td class="py-2.5 pl-3 text-right font-mono-tech text-[11px] whitespace-nowrap">${diffTxt}</td>
+              <td class="py-2.5 pl-2 text-right font-mono-tech font-black text-emerald-400 whitespace-nowrap">${formatMs(row.totalMs)}</td>
+              <td class="py-2.5 pl-2 text-right font-mono-tech text-[11px] text-slate-400 whitespace-nowrap">${idx === 0 ? 'LÍDER' : (row.gapMs > 0 ? '+' + formatMs(row.gapMs) : '—')}</td>
             </tr>
           `;
         }).join('');
       }
+    }
 
-      const qrWifi = document.getElementById('qr-svg-wifi');
-      const qrLive = document.getElementById('qr-svg-live');
-      if (qrWifi && !qrWifi.innerHTML) qrWifi.innerHTML = generateQrSvg('WIFI:T:WPA;S:KRONO_RALLY;P:SLOT2026;;', '#0369a1');
-      if (qrLive && !qrLive.innerHTML) qrLive.innerHTML = generateQrSvg('http://krono.local/live', '#047857');
+    function renderQRs() {
+      const wifiEl = document.getElementById('qr-svg-wifi');
+      const liveEl = document.getElementById('qr-svg-live');
+      const stGrid = document.getElementById('qr-stages-grid');
+      const drGrid = document.getElementById('qr-drivers-grid');
 
-      const qrStGrid = document.getElementById('qr-stages-grid');
-      if (qrStGrid) {
-        qrStGrid.innerHTML = stages.map(st => `
-          <button data-qr-st="${st.id}" class="text-left rounded-2xl bg-white text-slate-900 p-3 flex flex-col items-center text-center shadow-lg hover:ring-4 hover:ring-sky-400/60 transition active:scale-95">
-            <div class="w-full flex items-center justify-between mb-1.5">
-              <span class="px-2 py-0.5 rounded font-mono-tech font-black text-[10px] text-slate-950" style="background:${st.color}">${st.code}</span>
-              <span class="text-[9px] font-mono-tech text-slate-500">krono.local/t${st.id}</span>
+      if (wifiEl && !wifiEl.innerHTML) wifiEl.innerHTML = makeQrSvg('WIFI:KRONO_RALLY', '#0369a1');
+      if (liveEl && !liveEl.innerHTML) liveEl.innerHTML = makeQrSvg('http://krono.local/live', '#047857');
+
+      if (stGrid) {
+        stGrid.innerHTML = STAGE_CATALOG.slice(0, App.numStages).map(st => `
+          <button data-qr-st="${st.id}" class="text-left rounded-2xl bg-white text-slate-900 p-3 shadow-lg hover:ring-4 hover:ring-amber-400/60 transition flex flex-col gap-2">
+            <div class="flex items-center justify-between">
+              <span class="font-mono-tech font-black text-xs px-2 py-0.5 rounded text-white" style="background:${st.color}">${st.code}</span>
+              <span class="text-[10px] font-mono-tech font-bold text-slate-500">krono.local/t${st.id}</span>
             </div>
-            <div class="w-24 h-24 my-1">${generateQrSvg('http://krono.local/t' + st.id, '#0f172a')}</div>
-            <div class="text-xs font-black leading-tight mt-1">${st.name}</div>
-            <div class="text-[10px] text-sky-700 font-bold mt-0.5">📷 Clic per escanejar</div>
+            <div class="w-24 h-24 mx-auto">${makeQrSvg('STAGE_' + st.id + '_' + st.code, '#0f172a')}</div>
+            <div class="text-center">
+              <div class="text-xs font-black leading-tight">${escapeHtml(st.name)}</div>
+              <div class="text-[10px] font-bold text-amber-700 mt-0.5">▶ Clic per escanejar</div>
+            </div>
           </button>
         `).join('');
-        qrStGrid.querySelectorAll('[data-qr-st]').forEach(btn => {
+
+        stGrid.querySelectorAll('[data-qr-st]').forEach(btn => {
           btn.addEventListener('click', () => scanStageQr(Number(btn.dataset.qrSt)));
         });
       }
 
-      const qrDrGrid = document.getElementById('qr-drivers-grid');
-      if (qrDrGrid) {
-        qrDrGrid.innerHTML = App.drivers.map(d => `
-          <button data-qr-dr="${d.id}" class="rounded-xl bg-white text-slate-900 p-2.5 flex items-center gap-2.5 text-left shadow hover:ring-4 hover:ring-amber-400/60 transition active:scale-95">
-            <div class="w-12 h-12 shrink-0">${generateQrSvg('KRONO_PILOT_' + d.dorsal + '_' + d.name, '#0f172a')}</div>
+      if (drGrid) {
+        drGrid.innerHTML = App.drivers.map(dr => `
+          <button data-qr-dr="${dr.id}" class="text-left rounded-2xl bg-slate-900 hover:bg-slate-800 border border-slate-700 hover:border-emerald-400 p-2.5 transition flex items-center gap-2.5">
+            <div class="w-12 h-12 shrink-0">${makeQrSvg('DRIVER_' + dr.dorsal + '_' + dr.name, '#0f172a')}</div>
             <div class="min-w-0">
-              <div class="font-mono-tech font-black text-xs text-amber-700">#${d.dorsal}</div>
-              <div class="text-xs font-black truncate">${d.name}</div>
-              <div class="text-[10px] text-slate-500">${d.cat}</div>
+              <div class="font-mono-tech font-black text-xs text-emerald-400 truncate">#${dr.dorsal} ${escapeHtml(dr.name)}</div>
+              <div class="text-[10px] text-slate-400">${escapeHtml(dr.cat)}</div>
             </div>
           </button>
         `).join('');
-        qrDrGrid.querySelectorAll('[data-qr-dr]').forEach(btn => {
+
+        drGrid.querySelectorAll('[data-qr-dr]').forEach(btn => {
           btn.addEventListener('click', () => scanDriverQr(Number(btn.dataset.qrDr)));
         });
       }
+    }
 
-      const pcList = document.getElementById('pc-drivers-list');
-      if (pcList) {
-        pcList.innerHTML = App.drivers.map(d => `
-          <div class="rounded-xl bg-slate-950 border border-slate-800 px-3 py-2 flex items-center justify-between">
-            <div class="flex items-center gap-2.5">
-              <span class="px-2 py-0.5 rounded-lg bg-sky-500/20 text-sky-300 font-mono-tech font-black text-xs">#${d.dorsal}</span>
-              <div>
-                <div class="text-xs font-extrabold text-white">${d.name}</div>
-                <div class="text-[10px] text-slate-400">${d.cat} · Enviat a tots els trams</div>
-              </div>
-            </div>
-            <span class="text-[10px] font-mono-tech text-emerald-400 font-bold">● ALS TRAMS</span>
+    function renderPC() {
+      const host = document.getElementById('pc-drivers-list');
+      if (!host) return;
+      host.innerHTML = App.drivers.map(dr => `
+        <div class="flex items-center justify-between px-3 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-xs">
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded-lg bg-sky-500/20 text-sky-300 font-mono-tech font-black">#${dr.dorsal}</span>
+            <span class="font-bold text-white">${escapeHtml(dr.name)}</span>
           </div>
-        `).join('');
-      }
+          <span class="text-[11px] font-mono-tech text-slate-400">${escapeHtml(dr.cat)}</span>
+        </div>
+      `).join('');
     }
 
     function updateUiButtons() {
       document.querySelectorAll('.stages-btn').forEach(btn => {
         const active = Number(btn.dataset.stages) === App.numStages;
         btn.className = active
-          ? 'stages-btn px-2 py-1 rounded-lg text-xs font-mono-tech font-black bg-amber-500 text-slate-950 transition'
+          ? 'stages-btn px-2 py-1 rounded-lg text-xs font-mono-tech font-black bg-sky-600 text-white transition'
           : 'stages-btn px-2 py-1 rounded-lg text-xs font-mono-tech font-bold text-slate-400 hover:text-white transition';
-      });
-
-      document.querySelectorAll('.clubtab-btn').forEach(btn => {
-        const active = btn.dataset.clubtab === App.clubTab;
-        btn.className = active
-          ? 'clubtab-btn flex-1 min-w-[140px] py-2 px-3 rounded-xl text-xs font-extrabold bg-sky-600 text-white shadow transition'
-          : 'clubtab-btn flex-1 min-w-[140px] py-2 px-3 rounded-xl text-xs font-bold text-slate-300 hover:bg-slate-800 transition';
-      });
-      ['tv', 'qrs', 'pc'].forEach(k => {
-        const el = document.getElementById('clubview-' + k);
-        if (el) el.classList.toggle('hidden', App.clubTab !== k);
-      });
-
-      document.querySelectorAll('.cat-btn').forEach(btn => {
-        const active = btn.dataset.cat === App.catFilter;
-        btn.className = active
-          ? 'cat-btn px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-amber-500 text-slate-950 transition'
-          : 'cat-btn px-2.5 py-1 rounded-lg text-[11px] font-bold text-slate-400 hover:text-white transition';
       });
 
       const sBtn = document.getElementById('btn-sound');
@@ -1936,108 +1849,445 @@
           ? 'px-3 py-1.5 rounded-xl text-xs font-mono-tech font-bold bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 border border-emerald-500/40 transition'
           : 'px-3 py-1.5 rounded-xl text-xs font-mono-tech font-bold bg-slate-800 text-slate-400 border border-slate-700 transition';
       }
-    }
 
-    function setMobileTab(tab) {
-      App.mobileTab = tab;
-      const colPhone = document.getElementById('col-phone');
-      const colClub = document.getElementById('col-club');
-      const bPhone = document.getElementById('mob-tab-phone');
-      const bClub = document.getElementById('mob-tab-club');
-      if (!colPhone || !colClub) return;
-
-      if (tab === 'phone') {
-        colPhone.classList.remove('hidden');
-        colClub.classList.add('hidden');
-        colClub.classList.add('lg:flex');
-        if (bPhone) bPhone.className = 'flex-1 py-2 rounded-xl text-xs font-extrabold bg-sky-600 text-white transition';
-        if (bClub) bClub.className = 'flex-1 py-2 rounded-xl text-xs font-extrabold bg-slate-800 text-slate-300 transition';
-      } else {
-        colPhone.classList.add('hidden');
-        colPhone.classList.add('lg:flex');
-        colClub.classList.remove('hidden');
-        colClub.classList.add('flex');
-        if (bClub) bClub.className = 'flex-1 py-2 rounded-xl text-xs font-extrabold bg-sky-600 text-white transition';
-        if (bPhone) bPhone.className = 'flex-1 py-2 rounded-xl text-xs font-extrabold bg-slate-800 text-slate-300 transition';
+      const vBtn = document.getElementById('btn-voice');
+      if (vBtn) {
+        vBtn.textContent = App.voiceOn ? '🗣️ Veu Català: ON' : '🔇 Veu: OFF';
+        vBtn.className = App.voiceOn
+          ? 'px-3 py-1.5 rounded-xl text-xs font-mono-tech font-bold bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-400/40 transition'
+          : 'px-3 py-1.5 rounded-xl text-xs font-mono-tech font-bold bg-slate-800 text-slate-400 border border-slate-700 transition';
       }
+
+      document.querySelectorAll('.clubtab-btn').forEach(btn => {
+        const active = btn.dataset.clubtab === App.clubTab;
+        btn.className = active
+          ? 'clubtab-btn flex-1 min-w-[140px] py-2 px-3 rounded-xl text-xs font-extrabold bg-sky-600 text-white shadow transition'
+          : 'clubtab-btn flex-1 min-w-[140px] py-2 px-3 rounded-xl text-xs font-extrabold text-slate-300 hover:bg-slate-800 transition';
+      });
+
+      ['tv', 'qrs', 'pc'].forEach(k => {
+        const el = document.getElementById('clubview-' + k);
+        if (el) el.classList.toggle('hidden', App.clubTab !== k);
+      });
+
+      document.querySelectorAll('.cat-btn').forEach(btn => {
+        const active = btn.dataset.cat === App.catFilter;
+        btn.className = active
+          ? 'cat-btn px-2.5 py-1 rounded-lg text-[11px] font-black bg-sky-600 text-white transition'
+          : 'cat-btn px-2.5 py-1 rounded-lg text-[11px] font-bold text-slate-400 hover:text-white transition';
+      });
     }
 
     function renderAll() {
       updateUiButtons();
+      renderGuideBanner();
+      renderEspBox();
       renderPhone();
-      renderClubPanels();
-      renderDemoPanel();
+      renderTV();
+      renderQRs();
+      renderPC();
     }
 
     // =====================================================================
-    // ARRANQUE SEGUR EN CARREGAR LA PÀGINA
+    // DEMO GUIADA PAS A PAS (7 PASSOS AUTOMÀTICS AMB VEU EN CATALÀ)
+    // =====================================================================
+    const DEMO_STEPS = [
+      {
+        short: '1. QR Tram',
+        title: 'Escanegem l’adhesiu QR del Tram 4',
+        desc: 'El comissari arriba a la pista 4 i apunta amb la càmera del seu mòbil a l’adhesiu QR enganxat a la tarima. No cal instal·lar cap aplicació ni tenir internet.',
+        voice: 'Pas u. El comissari arriba a la pista quatre i escaneja l’adhesiu cu erra enganxat a la tarima. S’obre el navegador del mòbil al segon, sense aplicacions ni internet.',
+        actionLabel: '📷 Escanejant QR del Tram 4...',
+        spotlight: 'phone-shell',
+        run: (token) => {
+          App.clubTab = 'qrs';
+          App.phone.mode = 'stage';
+          App.phone.stageId = 4;
+          App.phone.unlocked = false;
+          App.phone.pinBuffer = '';
+          App.phone.selectedC1 = null;
+          App.phone.selectedC2 = null;
+          resetStageBox(4);
+          if (App.results[1]) delete App.results[1][4];
+          renderAll();
+          openQrScanner();
+          return DemoEngine.wait(1500, token).then(() => {
+            if (!DemoEngine.isAlive(token)) return;
+            closeQrScanner();
+            playTone(1046, '32n');
+            App.clubTab = 'tv';
+            renderAll();
+          });
+        }
+      },
+      {
+        short: '2. PIN 4580',
+        title: 'Posem el PIN de Comissari (4580)',
+        desc: 'Només els comissaris tenen aquest PIN de 4 xifres. Així, si qualsevol espectador escaneja el QR, només pot mirar però no pot parar ni tocar la pista.',
+        voice: 'Pas dos. Posem el pin secret de comissari: quatre, cinc, vuit, zero. Així ningú pot tocar o aturar la pista per error. Es posa només una vegada al començar el dia.',
+        actionLabel: '🔐 Teclejant PIN 4-5-8-0...',
+        spotlight: 'phone-shell',
+        run: async (token) => {
+          App.phone.unlocked = false;
+          App.phone.pinBuffer = '';
+          renderAll();
+          for (const ch of MARSHAL_PIN) {
+            await DemoEngine.wait(380, token);
+            if (!DemoEngine.isAlive(token)) return;
+            App.phone.pinBuffer += ch;
+            playTone(660, '32n');
+            renderPhone();
+          }
+          await DemoEngine.wait(400, token);
+          if (!DemoEngine.isAlive(token)) return;
+          App.phone.unlocked = true;
+          playTone(1046, '16n');
+          renderAll();
+        }
+      },
+      {
+        short: '3. Pilot',
+        title: 'Triem el pilot #01 Albert amb un sol toc',
+        desc: 'Els noms ja s’han escrit una sola vegada al PC de la taula. Aquí el mòbil només ensenya els pilots que falten per fer el Tram 4: toquem Albert i llest!',
+        voice: 'Pas tres. El mòbil només ensenya els pilots que falten per passar aquest tram. No s’escriu mai cap nom: toquem dorsal u, Albert, i ja el tenim a punt al carril u.',
+        actionLabel: '👆 Tocant #01 Albert...',
+        spotlight: 'phone-shell',
+        run: async (token) => {
+          App.phone.unlocked = true;
+          App.phone.twoLaneMode = false;
+          App.phone.selectedC1 = null;
+          renderAll();
+          await DemoEngine.wait(700, token);
+          if (!DemoEngine.isAlive(token)) return;
+          App.phone.selectedC1 = 1;
+          playTone(740, '32n');
+          renderAll();
+        }
+      },
+      {
+        short: '4. Sortida',
+        title: 'Donem Sortida: Semàfor 3-2-1 i Relés ON',
+        desc: 'El comissari prem el botó verd de Sortida. Sona el semàfor 3, 2, 1 i la Caixa Física Krono de la pista tanca el relé per donar corrent al cotxe d’Albert.',
+        voice: 'Pas quatre. Premem donar sortida. Sona el semàfor tres, dos, u, i la caixa Krono de la pista dona corrent al cotxe d’Albert automàticament.',
+        actionLabel: '🚦 Semàfor 3-2-1 · Corrent ON',
+        spotlight: 'esp-box-card',
+        run: async (token) => {
+          App.phone.selectedC1 = 1;
+          startStageRun(4, 1, null);
+          await DemoEngine.wait(2600, token);
+        }
+      },
+      {
+        short: '5. STOP',
+        title: 'Provem el botó gegant STOP (Freno NC)',
+        desc: 'Si un cotxe surt de pista, el comissari toca STOP al mòbil (o el botó vermell de la tarima). La caixa talla el gas, frena el cotxe en sec i congela el crono fins que reanudem.',
+        voice: 'Pas cinc. Si el cotxe se surt, el comissari prem el botó vermell gegant estop. La caixa talla el corrent i frena el cotxe en sec. Quan ja és a lloc, reanudem la cursa.',
+        actionLabel: '■ STOP activat → ▶ Reanudant...',
+        spotlight: 'phone-shell',
+        run: async (token) => {
+          const box = App.boxes[4];
+          if (box.status !== 'running') {
+            box.status = 'running';
+            box.relayOn = true;
+            if (!box.lanes[1].driverId) box.lanes[1].driverId = 1;
+            renderAll();
+          }
+          await DemoEngine.wait(900, token);
+          if (!DemoEngine.isAlive(token)) return;
+          toggleStageStop(4);
+          await DemoEngine.wait(2200, token);
+          if (!DemoEngine.isAlive(token)) return;
+          toggleStageStop(4);
+        }
+      },
+      {
+        short: '6. Meta',
+        title: 'Pas pel Pont DS i frenada automàtica a Meta',
+        desc: 'La Caixa Krono compta cada volta quan el cotxe passa pel pont DS. En completar la volta 3, la caixa frena el cotxe sola sense que el comissari hagi de fer res.',
+        voice: 'Pas sis. El cotxe passa pel pont de essa i completa les tres voltes. En creuar la meta, la caixa Krono talla el corrent i frena el cotxe tota sola al mil·lisegon exacte.',
+        actionLabel: '🏁 Completant voltes fins a Meta...',
+        spotlight: 'esp-box-card',
+        run: async (token) => {
+          const box = App.boxes[4];
+          if (box.status === 'paused') toggleStageStop(4);
+          if (box.status === 'idle') {
+            startStageRun(4, 1, null);
+            await DemoEngine.wait(2200, token);
+          }
+          while (DemoEngine.isAlive(token) && box.status === 'running') {
+            await DemoEngine.wait(900, token);
+            if (!DemoEngine.isAlive(token)) return;
+            if (box.status === 'running') {
+              box.lanes[1].elapsedMs += 3150;
+              triggerBridgePass(4, 1);
+            }
+          }
+        }
+      },
+      {
+        short: '7. TV Club',
+        title: 'Confirmem i la TV suma la Classificació General',
+        desc: 'El comissari prem el botó verd Confirmar. Al mateix segon, la TV gran del club suma el Tram 4 als anteriors, recalcula el líder i il·lumina la fila d’Albert en verd!',
+        voice: 'I pas set. El comissari toca confirmar al mòbil. A l’instant, la televisió del club suma el temps d’Albert a tots els altres trams i actualitza la classificació general tota sola. Així de fàcil!',
+        actionLabel: '🏆 Pujant temps a la TV del Club!',
+        spotlight: 'tv-standings-card',
+        run: async (token) => {
+          App.clubTab = 'tv';
+          if (window.innerWidth < 1024) setMobileTab('club');
+          renderAll();
+          await DemoEngine.wait(900, token);
+          if (!DemoEngine.isAlive(token)) return;
+          if (App.boxes[4].status === 'finished') {
+            confirmStageResults(4);
+          }
+          await DemoEngine.wait(1200, token);
+        }
+      }
+    ];
+
+    const DemoEngine = {
+      active: false,
+      paused: false,
+      stepIdx: 0,
+      runToken: 0,
+
+      isAlive(token) {
+        return this.active && this.runToken === token;
+      },
+
+      wait(ms, token) {
+        return new Promise((resolve) => {
+          const start = performance.now();
+          const check = () => {
+            if (!this.isAlive(token)) { resolve(); return; }
+            if (this.paused) {
+              setTimeout(check, 120);
+              return;
+            }
+            if (performance.now() - start >= ms) { resolve(); return; }
+            setTimeout(check, 60);
+          };
+          check();
+        });
+      },
+
+      clearSpotlights() {
+        ['phone-shell', 'esp-box-card', 'tv-standings-card'].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.classList.remove('demo-spotlight');
+        });
+      },
+
+      setSpotlight(id) {
+        this.clearSpotlights();
+        if (!id) return;
+        const el = document.getElementById(id);
+        if (el) el.classList.add('demo-spotlight');
+      },
+
+      renderStrip() {
+        const strip = document.getElementById('demo-steps-strip');
+        if (!strip) return;
+        strip.innerHTML = DEMO_STEPS.map((st, idx) => {
+          const current = idx === this.stepIdx;
+          const done = idx < this.stepIdx;
+          return `
+            <button data-demo-jump="${idx}" class="px-2 py-1.5 rounded-xl text-[11px] font-mono-tech font-bold border text-left truncate transition ${
+              current
+                ? 'bg-amber-500 text-slate-950 border-amber-300 shadow'
+                : done
+                  ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40'
+                  : 'bg-slate-950/70 text-slate-400 border-slate-800 hover:text-white'
+            }">
+              ${done ? '✓ ' : ''}${st.short}
+            </button>
+          `;
+        }).join('');
+
+        strip.querySelectorAll('[data-demo-jump]').forEach(btn => {
+          btn.addEventListener('click', () => this.goToStep(Number(btn.dataset.demoJump)));
+        });
+      },
+
+      start() {
+        this.active = true;
+        this.paused = false;
+        const panel = document.getElementById('demo-panel');
+        const label = document.getElementById('btn-start-demo-label');
+        const pauseBtn = document.getElementById('btn-demo-pause');
+        if (panel) panel.classList.remove('hidden');
+        if (label) label.textContent = 'Reiniciar Demo';
+        if (pauseBtn) pauseBtn.textContent = '⏸ Pausar';
+        this.goToStep(0);
+      },
+
+      stop() {
+        this.active = false;
+        this.paused = false;
+        this.runToken += 1;
+        VoiceEngine.stop();
+        this.clearSpotlights();
+        const panel = document.getElementById('demo-panel');
+        const label = document.getElementById('btn-start-demo-label');
+        if (panel) panel.classList.add('hidden');
+        if (label) label.textContent = 'Demo';
+      },
+
+      togglePause() {
+        if (!this.active) return;
+        this.paused = !this.paused;
+        const pauseBtn = document.getElementById('btn-demo-pause');
+        if (pauseBtn) pauseBtn.textContent = this.paused ? '▶ Seguir' : '⏸ Pausar';
+        if (this.paused) VoiceEngine.stop();
+      },
+
+      async goToStep(idx) {
+        if (!this.active) return;
+        if (idx >= DEMO_STEPS.length) {
+          const liveAct = document.getElementById('demo-live-action');
+          if (liveAct) liveAct.textContent = '✅ Demo completada! Ara prova-ho tu lliurement.';
+          this.clearSpotlights();
+          return;
+        }
+
+        this.stepIdx = idx;
+        this.runToken += 1;
+        const token = this.runToken;
+        const step = DEMO_STEPS[idx];
+
+        const badge = document.getElementById('demo-step-badge');
+        const title = document.getElementById('demo-step-title');
+        const desc = document.getElementById('demo-step-desc');
+        const liveAct = document.getElementById('demo-live-action');
+        if (badge) badge.textContent = `PAS ${idx + 1} DE ${DEMO_STEPS.length}`;
+        if (title) title.textContent = step.title;
+        if (desc) desc.textContent = step.desc;
+        if (liveAct) liveAct.textContent = step.actionLabel;
+        this.setSpotlight(step.spotlight);
+        this.renderStrip();
+
+        // Executem en paral·lel l'acció visual i la veu en català, esperant que acabin totes dues
+        const voicePromise = VoiceEngine.speak(step.voice);
+        const actionPromise = Promise.resolve(step.run(token));
+        await Promise.all([voicePromise, actionPromise]);
+
+        if (!this.isAlive(token)) return;
+        await this.wait(800, token);
+        if (!this.isAlive(token)) return;
+
+        if (idx + 1 < DEMO_STEPS.length) {
+          this.goToStep(idx + 1);
+        } else {
+          if (liveAct) liveAct.textContent = '🎉 Demo acabada! Pots provar qualsevol botó.';
+          this.clearSpotlights();
+        }
+      }
+    };
+
+    // =====================================================================
+    // INICIALITZACIÓ SEGURA AL CARREGAR LA PÀGINA
     // =====================================================================
     window.onload = function () {
       try {
         initRallyData();
 
+        // Rellotge del mòbil en temps real
         const updateClock = () => {
           const d = new Date();
-          const hhmm = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+          const hh = String(d.getHours()).padStart(2, '0');
+          const mm = String(d.getMinutes()).padStart(2, '0');
+          const t = `${hh}:${mm}`;
           const c1 = document.getElementById('phone-clock');
           const c2 = document.getElementById('lock-time');
-          if (c1) c1.textContent = hhmm;
-          if (c2) c2.textContent = hhmm;
+          if (c1) c1.textContent = t;
+          if (c2) c2.textContent = t;
         };
         updateClock();
         setInterval(updateClock, 15000);
 
-        // BOTÓ ESTRELLA "▶ Demo" + Controls del panell pas a pas
-        const btnDemo = document.getElementById('btn-start-demo');
-        if (btnDemo) btnDemo.addEventListener('click', startGuidedDemo);
+        // Precarreguem la llista de veus del navegador (necessari a Chrome/Safari)
+        if ('speechSynthesis' in window && window.speechSynthesis.onvoiceschanged !== undefined) {
+          window.speechSynthesis.onvoiceschanged = () => VoiceEngine.getCatalanVoice();
+        }
 
+        // Botó estrella ▶ Demo + controls del panell Demo
+        const btnStartDemo = document.getElementById('btn-start-demo');
         const btnDemoPause = document.getElementById('btn-demo-pause');
-        if (btnDemoPause) {
-          btnDemoPause.addEventListener('click', () => {
-            if (!Demo.active) return;
-            Demo.paused = !Demo.paused;
-            if (Demo.paused) {
-              if (Demo.stepTimer) { clearTimeout(Demo.stepTimer); Demo.stepTimer = null; }
-            } else {
-              const step = DEMO_STEPS[Demo.stepIndex];
-              if (Demo.stepIndex < DEMO_STEPS.length - 1) {
-                Demo.stepTimer = setTimeout(() => {
-                  if (Demo.active && !Demo.paused) runDemoStep(Demo.stepIndex + 1);
-                }, step ? Math.min(2500, step.durationMs) : 2500);
-              }
-            }
-            renderDemoPanel();
-          });
-        }
-
         const btnDemoNext = document.getElementById('btn-demo-next');
-        if (btnDemoNext) {
-          btnDemoNext.addEventListener('click', () => {
-            if (!Demo.active) return;
-            Demo.paused = false;
-            runDemoStep(Demo.stepIndex + 1);
+        const btnDemoStop = document.getElementById('btn-demo-stop');
+        const btnDemoRepeat = document.getElementById('btn-demo-repeat-voice');
+
+        if (btnStartDemo) btnStartDemo.addEventListener('click', () => DemoEngine.start());
+        if (btnDemoPause) btnDemoPause.addEventListener('click', () => DemoEngine.togglePause());
+        if (btnDemoNext) btnDemoNext.addEventListener('click', () => DemoEngine.goToStep(DemoEngine.stepIdx + 1));
+        if (btnDemoStop) btnDemoStop.addEventListener('click', () => DemoEngine.stop());
+        if (btnDemoRepeat) {
+          btnDemoRepeat.addEventListener('click', () => {
+            const st = DEMO_STEPS[DemoEngine.stepIdx];
+            if (st) {
+              App.voiceOn = true;
+              updateUiButtons();
+              VoiceEngine.speak(st.voice);
+            }
           });
         }
 
-        const btnDemoStop = document.getElementById('btn-demo-stop');
-        if (btnDemoStop) btnDemoStop.addEventListener('click', stopGuidedDemo);
-
-        // Toggle explicació súper fàcil
+        // Barra d'explicació súper fàcil (amagar / mostrar / escoltar)
         const easyBar = document.getElementById('easy-explain-bar');
         const btnToggleEasy = document.getElementById('btn-toggle-easy');
         const btnCloseEasy = document.getElementById('btn-close-easy');
-        if (btnToggleEasy && easyBar) btnToggleEasy.addEventListener('click', () => easyBar.classList.toggle('hidden'));
-        if (btnCloseEasy && easyBar) btnCloseEasy.addEventListener('click', () => easyBar.classList.add('hidden'));
+        const btnSpeakEasy = document.getElementById('btn-speak-easy');
 
+        if (btnToggleEasy && easyBar) {
+          btnToggleEasy.addEventListener('click', () => easyBar.classList.toggle('hidden'));
+        }
+        if (btnCloseEasy && easyBar) {
+          btnCloseEasy.addEventListener('click', () => easyBar.classList.add('hidden'));
+        }
+        if (btnSpeakEasy) {
+          btnSpeakEasy.addEventListener('click', () => {
+            App.voiceOn = true;
+            updateUiButtons();
+            showToast('🗣️ Escoltant explicació en català...');
+            VoiceEngine.speak(EASY_SUMMARY_VOICE);
+          });
+        }
+
+        // Pestanyes mòbil (en pantalles petites)
+        const mobPhoneBtn = document.getElementById('mob-tab-phone');
+        const mobClubBtn = document.getElementById('mob-tab-club');
+        if (mobPhoneBtn) mobPhoneBtn.addEventListener('click', () => setMobileTab('phone'));
+        if (mobClubBtn) mobClubBtn.addEventListener('click', () => setMobileTab('club'));
+
+        // Selector de nombre de pistes (4 / 6 / 8)
         document.querySelectorAll('.stages-btn').forEach(btn => {
           btn.addEventListener('click', () => {
             App.numStages = Number(btn.dataset.stages);
-            if (App.phone.stageId > App.numStages) App.phone.stageId = 1;
+            if (App.phone.stageId > App.numStages) App.phone.stageId = App.numStages;
             renderAll();
-            showToast(`Rally configurat amb ${App.numStages} pistes independents`);
+            showToast(`Rally configurat amb ${App.numStages} pistes`);
           });
         });
 
+        // So ON/OFF i Veu Català ON/OFF
+        const sBtn = document.getElementById('btn-sound');
+        if (sBtn) {
+          sBtn.addEventListener('click', () => {
+            App.soundOn = !App.soundOn;
+            renderAll();
+          });
+        }
+        const vBtn = document.getElementById('btn-voice');
+        if (vBtn) {
+          vBtn.addEventListener('click', () => {
+            App.voiceOn = !App.voiceOn;
+            if (!App.voiceOn) VoiceEngine.stop();
+            renderAll();
+            showToast(App.voiceOn ? '🗣️ Veu narradora en català activada' : '🔇 Veu narradora silenciada');
+          });
+        }
+
+        // Pestanyes del costat del Club (TV / QRs / PC)
         document.querySelectorAll('.clubtab-btn').forEach(btn => {
           btn.addEventListener('click', () => {
             App.clubTab = btn.dataset.clubtab;
@@ -2045,6 +2295,7 @@
           });
         });
 
+        // Filtres de categoria a la TV
         document.querySelectorAll('.cat-btn').forEach(btn => {
           btn.addEventListener('click', () => {
             App.catFilter = btn.dataset.cat;
@@ -2052,41 +2303,37 @@
           });
         });
 
-        const sBtn = document.getElementById('btn-sound');
-        if (sBtn) sBtn.addEventListener('click', () => { App.soundOn = !App.soundOn; renderAll(); });
+        // Botons manuals de pas pel Pont DS a la Caixa Física
+        const ds1 = document.getElementById('btn-sim-ds-c1');
+        const ds2 = document.getElementById('btn-sim-ds-c2');
+        if (ds1) ds1.addEventListener('click', () => triggerBridgePass(App.phone.stageId, 1));
+        if (ds2) ds2.addEventListener('click', () => triggerBridgePass(App.phone.stageId, 2));
 
-        const mPhone = document.getElementById('mob-tab-phone');
-        const mClub = document.getElementById('mob-tab-club');
-        if (mPhone) mPhone.addEventListener('click', () => setMobileTab('phone'));
-        if (mClub) mClub.addEventListener('click', () => setMobileTab('club'));
+        // Càmera QR simulada + QR Públic en directe
+        const openQrBtn = document.getElementById('btn-open-qr-scan');
+        const closeQrBtn = document.getElementById('btn-close-qr');
+        const qrLiveCard = document.getElementById('card-qr-live');
+        if (openQrBtn) openQrBtn.addEventListener('click', openQrScanner);
+        if (closeQrBtn) closeQrBtn.addEventListener('click', closeQrScanner);
+        if (qrLiveCard) {
+          qrLiveCard.addEventListener('click', () => {
+            App.phone.mode = 'live';
+            playTone(1046, '32n');
+            if (window.innerWidth < 1024) setMobileTab('phone');
+            renderAll();
+            showToast('📷 Obert QR Públic: Temps en Directe (només lectura)');
+          });
+        }
 
-        const openQr = document.getElementById('btn-open-qr-scan');
-        const closeQr = document.getElementById('btn-close-qr');
-        if (openQr) openQr.addEventListener('click', openQrScanner);
-        if (closeQr) closeQr.addEventListener('click', closeQrScanner);
-
-        const cardLive = document.getElementById('card-qr-live');
-        if (cardLive) cardLive.addEventListener('click', () => {
-          App.phone.mode = 'live';
-          playTone(1046, '32n');
-          if (window.innerWidth < 1024) setMobileTab('phone');
-          renderAll();
-          showToast('📷 QR Públic obert · Només lectura');
-        });
-
-        const simLock = document.getElementById('btn-sim-lock');
-        const unlockBtn = document.getElementById('btn-unlock-phone');
+        // Simulació de mòbil bloquejat / pantalla apagada a mig tram
         const lockOv = document.getElementById('phone-lock-overlay');
-        if (simLock && lockOv) {
-          simLock.addEventListener('click', () => {
+        const simLockBtn = document.getElementById('btn-sim-lock');
+        const unlockBtn = document.getElementById('btn-unlock-phone');
+        if (simLockBtn && lockOv) {
+          simLockBtn.addEventListener('click', () => {
             lockOv.classList.remove('hidden');
-            const b = App.boxes[App.phone.stageId];
-            const info = document.getElementById('lock-live-esp');
-            if (info) {
-              info.textContent = b.status === 'running'
-                ? 'Comptant les voltes en segon pla sense perdre ni 1 ms...'
-                : 'Esperant ordre a la Caixa Krono.';
-            }
+            updateLiveTimersDom();
+            showToast('💤 Mòbil apagat · La Caixa Krono segueix comptant sola!');
           });
         }
         if (unlockBtn && lockOv) {
@@ -2097,11 +2344,7 @@
           });
         }
 
-        const ds1 = document.getElementById('btn-sim-ds-c1');
-        const ds2 = document.getElementById('btn-sim-ds-c2');
-        if (ds1) ds1.addEventListener('click', () => triggerDsBridge(App.phone.stageId, 1));
-        if (ds2) ds2.addEventListener('click', () => triggerDsBridge(App.phone.stageId, 2));
-
+        // Formulari PC Inscripcions: donar d'alta un pilot nou
         const formAdd = document.getElementById('form-add-driver');
         if (formAdd) {
           formAdd.addEventListener('submit', (e) => {
@@ -2109,25 +2352,29 @@
             const dInp = document.getElementById('inp-dorsal');
             const nInp = document.getElementById('inp-name');
             const cInp = document.getElementById('inp-cat');
-            const dorsal = String(dInp.value).padStart(2, '0');
-            const name = nInp.value.trim();
-            const cat = cInp.value;
-            if (!name) return;
+            const name = (nInp ? nInp.value : '').trim();
+            const rawDorsal = (dInp ? dInp.value : '').trim();
+            if (!name || !rawDorsal) return;
+
+            const dorsal = rawDorsal.padStart(2, '0');
             const nextId = Math.max(0, ...App.drivers.map(d => d.id)) + 1;
+            const cat = cInp ? cInp.value : 'WRC';
             App.drivers.push({ id: nextId, dorsal, name, cat });
-            dInp.value = '';
-            nInp.value = '';
+            App.results[nextId] = {};
+            if (dInp) dInp.value = '';
+            if (nInp) nInp.value = '';
             playTone(880, '16n');
             renderAll();
-            showToast(`Pilot #${dorsal} ${name} apuntat i enviat a les ${App.numStages} pistes`);
+            showToast(`✅ #${dorsal} ${name} apuntat i enviat a totes les pistes!`);
           });
         }
 
+        // Arranquem el bucle en temps real i el primer render
+        setInterval(tickBoxes, 60);
         renderAll();
-        requestAnimationFrame(tickLoop);
       } catch (err) {
-        console.error('Error iniciant la Demo:', err);
-        showToast('Error en iniciar la simulació');
+        console.error('Error iniciant la demo Krono Rally QR:', err);
+        showToast('Hi ha hagut un error iniciant la vista prèvia');
       }
     };
   </script>
